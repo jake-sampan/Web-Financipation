@@ -9,15 +9,37 @@
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('site-nav');
 
-  function setNav(open) {
+  function focusables() {
+    return [toggle].concat(Array.prototype.slice.call(
+      nav.querySelectorAll('a[href], button:not([disabled]), input')
+    )).filter(function (el) { return el.offsetParent !== null || el === toggle; });
+  }
+
+  function setNav(open, returnFocus, focusFirst) {
+    if (!toggle || !nav) return;
+    var wasOpen = nav.classList.contains('is-open');
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     nav.classList.toggle('is-open', open);
+    document.body.classList.toggle('nav-open', open);
+    if (open && !wasOpen) nav.scrollTop = 0;
+    if (open && !wasOpen && focusFirst) {
+      setTimeout(function () {
+        var first = nav.querySelector('.nav-list a, .nav-list button');
+        if (first) first.focus({ preventScroll: true });
+      }, 350);
+    }
+    if (!open && wasOpen && returnFocus) toggle.focus();
   }
 
   if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      setNav(toggle.getAttribute('aria-expanded') !== 'true');
+    // Stagger order for the entrance animation
+    var staggered = nav.querySelectorAll('.nav-list > li, .nav-actions, .nav-meta');
+    staggered.forEach(function (el, i) { el.style.setProperty('--i', i); });
+
+    toggle.addEventListener('click', function (e) {
+      // Move focus into the menu only for keyboard users (e.detail is 0 for keyboard-triggered clicks)
+      setNav(toggle.getAttribute('aria-expanded') !== 'true', true, e.detail === 0);
     });
 
     nav.addEventListener('click', function (e) {
@@ -26,8 +48,18 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
-        setNav(false);
+        var menuOpen = nav.classList.contains('is-open');
+        setNav(false, menuOpen);
         closeDropdowns();
+        return;
+      }
+      // Keep keyboard focus inside the open mobile menu
+      if (e.key === 'Tab' && nav.classList.contains('is-open') && mobileQuery.matches) {
+        var items = focusables();
+        var first = items[0];
+        var last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
 

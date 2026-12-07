@@ -1743,3 +1743,207 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
   .bk-cta-icon { width: 52px; height: 52px; }
   .bk-cta-btn { width: 100%; }
 }
+
+/* ==========================================================================
+   Tax Preparation page
+   ========================================================================== */
+
+/* ---------- Hero ---------- */
+/* TODO: swap the gradient treatment for the real laptop/desk photo (assets/images/tax-preparation-hero.webp) */
+.tax-hero { background: #07090d; min-height: 580px; }
+.tax-hero .page-hero-media {
+  background:
+    radial-gradient(55% 80% at 82% 45%, rgba(227, 18, 28, .28), rgba(227, 18, 28, 0) 70%),
+    #07090d url("../assets/images/dark-wave-bg.webp") center bottom / cover no-repeat;
+}
+.tax-hero .page-hero-media::before {
+  background: linear-gradient(90deg, rgba(5, 6, 8, .92) 0%, rgba(5, 6, 8, .6) 45%, rgba(5, 6, 8, 0) 80%);
+}
+.tax-hero .page-hero-title { max-width: none; }
+.tax-hero .page-hero-title em,
+.tax-cta-title em { font-style: normal; color: var(--red); }
+
+/* ---------- Services intro ---------- */
+.tax-services { background: #fff; padding: 96px 0 104px; }
+.tax-card-grid { margin-top: 52px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.tax-card {
+  display: flex; flex-direction: column; align-items: flex-start;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 32px 28px 28px;
+  box-shadow: 0 12px 28px -24px rgba(16, 18, 22, .5);
+  transition: translate .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease);
+}
+.tax-card:hover { translate: 0 -6px; border-color: rgba(227, 18, 28, .35); box-shadow: 0 24px 36px -26px rgba(16, 18, 22, .55); }
+.tax-card-icon {
+  width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--red); color: #fff;
+}
+.tax-card-icon svg { width: 26px; height: 26px; }
+.tax-card h3 { margin-top: 20px; font-family: var(--serif); font-size: 22px; line-height: 1.2; color: var(--black); }
+.tax-card p { margin-top: 10px; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.tax-card-link {
+  margin-top: auto; padding-top: 20px;
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 14.5px; font-weight: 700; color: var(--red);
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px;
+}
+.tax-card-link .ico { width: 16px; height: 16px; transition: transform .2s var(--ease); }
+.tax-card-link:hover { color: var(--red-dark); }
+.tax-card-link:hover .ico { transform: translateX(4px); }
+
+/* ---------- Process ---------- */
+.tax-process { background: var(--light); padding: 96px 0; }
+.tax-steps { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; counter-reset: none; }
+.tax-step { position: relative; text-align: center; padding: 0 8px; }
+.tax-step:not(:last-child)::after {
+  content: ""; position: absolute; top: 26px; right: -26px; width: 12px; height: 12px;
+  border-top: 2px solid #9aa0ab; border-right: 2px solid #9aa0ab;
+  transform: translateY(-50%) rotate(45deg);
+}
+.tax-step-num {
+  width: 56px; height: 56px; margin-inline: auto; border-radius: 50%;
+  display: grid; place-items: center; background: var(--red); color: #fff;
+  font-family: var(--serif); font-weight: 700; font-size: 19px;
+  box-shadow: 0 0 0 6px rgba(227, 18, 28, .12);
+}
+.tax-step h3 { margin-top: 20px; font-family: var(--serif); font-size: 20px; line-height: 1.2; color: var(--black); }
+.tax-step p { margin-top: 8px; font-size: 14.5px; line-height: 1.55; color: var(--muted); max-width: 24ch; margin-inline: auto; }
+
+/* ---------- Shared split layout (who we help, related, FAQ) ---------- */
+.tax-split { display: grid; grid-template-columns: 1fr 2fr; gap: 56px; align-items: start; }
+.tax-split .title-underline::after { margin-top: 18px; }
+
+/* ---------- Who we help ---------- */
+.tax-who { background: #fff; padding: 104px 0 56px; }
+.tax-who-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.tax-who-card {
+  padding: 30px 24px 28px; border-radius: 12px; color: #fff;
+  background: linear-gradient(160deg, #141a26 0%, #0a0d14 100%);
+  box-shadow: 0 22px 40px -28px rgba(16, 18, 22, .8);
+  transition: translate .3s var(--ease), box-shadow .3s var(--ease);
+}
+.tax-who-card:hover { translate: 0 -6px; box-shadow: 0 30px 46px -28px rgba(16, 18, 22, .9); }
+.tax-who-icon { width: 40px; height: 40px; color: var(--red); }
+.tax-who-card h3 { margin-top: 18px; font-family: var(--serif); font-size: 20px; line-height: 1.2; }
+.tax-who-card p { margin-top: 8px; font-size: 14.5px; line-height: 1.55; color: rgba(255, 255, 255, .76); }
+
+/* ---------- Related services ---------- */
+.tax-related { background: #fff; padding: 56px 0 104px; }
+.tax-related-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.tax-related-card {
+  position: relative; display: block; overflow: hidden;
+  padding: 30px 28px 72px; border-radius: 12px; color: #fff;
+  background:
+    radial-gradient(90% 120% at 100% 0%, rgba(240, 22, 32, .7) 0%, rgba(240, 22, 32, 0) 60%),
+    linear-gradient(120deg, #2a0407 0%, #6d0910 45%, #b30f18 85%, #d3121c 100%);
+  box-shadow: 0 18px 36px -22px rgba(16, 18, 22, .7);
+  transition: translate .3s var(--ease), box-shadow .3s var(--ease);
+}
+.tax-related-card:hover { translate: 0 -6px; box-shadow: 0 28px 44px -24px rgba(16, 18, 22, .8); }
+.tax-related-icon { width: 40px; height: 40px; color: #fff; }
+.tax-related-card h3 { margin-top: 18px; font-family: var(--serif); font-size: 22px; line-height: 1.2; }
+.tax-related-card p { margin-top: 8px; font-size: 14.5px; line-height: 1.55; color: rgba(255, 255, 255, .86); max-width: 40ch; }
+.tax-related-arrow {
+  position: absolute; right: 22px; bottom: 22px; width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center; border: 1.5px solid rgba(255, 255, 255, .8);
+  transition: background-color .2s var(--ease), color .2s var(--ease);
+}
+.tax-related-arrow svg { width: 18px; height: 18px; }
+.tax-related-card:hover .tax-related-arrow { background: #fff; color: var(--red); }
+
+/* ---------- FAQ ---------- */
+.tax-faq {
+  color: #fff; padding: 104px 0;
+  background: linear-gradient(110deg, #5c060c 0%, #2a0306 38%, #0a0a0c 72%, #050506 100%);
+}
+.tax-faq .section-title { color: #fff; }
+.faq { display: grid; gap: 14px; }
+.faq-item {
+  border-radius: 12px; background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .12);
+  transition: background-color .2s var(--ease), border-color .2s var(--ease);
+}
+.faq-item:hover { background: rgba(255, 255, 255, .09); }
+.faq-item.is-open { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .22); }
+.faq-q { margin: 0; font-size: inherit; }
+.faq-toggle {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 20px 22px; background: none; border: 0; border-radius: 12px; color: #fff; cursor: pointer; text-align: left;
+  font-family: var(--serif); font-weight: 700; font-size: clamp(17px, 1.5vw, 19px); line-height: 1.35;
+}
+.faq-icon {
+  position: relative; flex: none; width: 34px; height: 34px; border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, .6);
+  transition: background-color .2s var(--ease), border-color .2s var(--ease), transform .3s var(--ease);
+}
+.faq-icon::before, .faq-icon::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; border-radius: 1px;
+  background: currentColor; translate: -50% -50%;
+}
+.faq-icon::after { transform: rotate(90deg); transition: transform .3s var(--ease); }
+.faq-toggle:hover .faq-icon { border-color: #fff; }
+.faq-toggle[aria-expanded="true"] .faq-icon { background: var(--red); border-color: var(--red); }
+.faq-toggle[aria-expanded="true"] .faq-icon::after { transform: rotate(0deg); }
+.faq-a { padding: 0 22px 22px; }
+.faq-a p { font-size: 15px; line-height: 1.7; color: rgba(255, 255, 255, .8); max-width: 64ch; }
+
+/* ---------- Closing CTA ---------- */
+.tax-cta {
+  position: relative; overflow: hidden; color: #fff; background: var(--black);
+  min-height: 520px; display: flex; align-items: center; padding: 96px 0;
+}
+/* TODO: replace with the real pen/calculator/tax-forms photo (assets/images/tax-preparation-cta.webp) */
+.tax-cta-media {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 58%;
+  background:
+    radial-gradient(60% 70% at 70% 55%, rgba(227, 18, 28, .35), rgba(227, 18, 28, 0) 70%),
+    #0b0d12 url("../assets/images/dark-wave-bg.webp") 70% bottom / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 45%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 45%);
+}
+.tax-cta-inner { position: relative; z-index: 1; }
+.tax-cta-title { font-family: var(--serif); font-weight: 700; font-size: clamp(34px, 4.4vw, 58px); line-height: 1.06; }
+.tax-cta-text { margin-top: 20px; max-width: 44ch; font-size: clamp(16px, 1.4vw, 18px); color: rgba(255, 255, 255, .84); }
+.tax-cta .btn { margin-top: 30px; }
+
+/* ---------- Tax page: responsive ---------- */
+@media (max-width: 1024px) {
+  .tax-card-grid { grid-template-columns: 1fr; max-width: 600px; margin-inline: auto; }
+  .tax-steps { grid-template-columns: repeat(2, 1fr); row-gap: 48px; }
+  .tax-step:nth-child(2)::after { display: none; }
+  .tax-split { grid-template-columns: 1fr; gap: 32px; }
+  .tax-who-grid { grid-template-columns: repeat(3, 1fr); }
+  .tax-cta-media { width: 75%; opacity: .8; }
+}
+@media (max-width: 720px) {
+  .tax-hero { min-height: 0; }
+  .tax-services, .tax-process { padding: 72px 0; }
+  .tax-card { padding: 26px 22px 24px; }
+  .tax-steps { grid-template-columns: 1fr; gap: 0; margin-top: 40px; }
+  .tax-step {
+    display: grid; grid-template-columns: 56px 1fr; column-gap: 18px; text-align: left; padding: 0 0 40px;
+  }
+  .tax-step-num { grid-row: span 2; margin: 0; }
+  .tax-step h3 { margin-top: 4px; }
+  .tax-step p { margin-inline: 0; max-width: none; }
+  .tax-step:not(:last-child)::after,
+  .tax-step:nth-child(2)::after {
+    display: block; top: auto; right: auto; left: 22px; bottom: 14px;
+    transform: rotate(135deg);
+  }
+  .tax-step:last-child { padding-bottom: 0; }
+  .tax-who { padding: 72px 0 40px; }
+  .tax-who-grid, .tax-related-grid { grid-template-columns: 1fr; }
+  .tax-related { padding: 40px 0 72px; }
+  .tax-faq { padding: 72px 0; }
+  .faq-toggle { padding: 18px 16px; }
+  .faq-a { padding: 0 16px 18px; }
+  .tax-cta { flex-direction: column; align-items: stretch; padding: 0 0 72px; min-height: 0; }
+  .tax-cta-media {
+    position: relative; width: 100%; height: 220px; opacity: 1;
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent);
+    mask-image: linear-gradient(180deg, #000 55%, transparent);
+  }
+  .tax-cta-inner { margin-top: -24px; }
+  .tax-cta .btn { width: 100%; }
+}
+.js .tax-card.reveal, .js .tax-who-card.reveal, .js .tax-related-card.reveal { transition: opacity .7s var(--ease), transform .7s var(--ease), translate .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease); }

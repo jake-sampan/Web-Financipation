@@ -323,6 +323,20 @@
     });
   }
 
+  // ---------- FAQ accordion ----------
+  document.querySelectorAll('[data-faq]').forEach(function (faq) {
+    faq.querySelectorAll('.faq-toggle').forEach(function (btn) {
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!panel) return;
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', String(open));
+        panel.hidden = !open;
+        btn.closest('.faq-item').classList.toggle('is-open', open);
+      });
+    });
+  });
+
   // ---------- Footer year ----------
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
@@ -334,7 +348,8 @@
     '.form-card, .contact-side, .service-card, .statement-inner, ' +
     '.featured-card, .episodes-head, .ep-card, .topic, .pod-news-inner, .pod-services-intro, .mini-service, ' +
     '.art-lead, .art-side, .art-card, .art-news-inner, ' +
-    '.bk-hero-copy, .bk-about-intro, .glance, .bk-benefits-title, .benefit, .bk-inside-media, .bk-inside-body, .bk-chapters-head, .timeline, .bk-author-media, .bk-author-body, .reader, .bk-cta-band'
+    '.bk-hero-copy, .bk-about-intro, .glance, .bk-benefits-title, .benefit, .bk-inside-media, .bk-inside-body, .bk-chapters-head, .timeline, .bk-author-media, .bk-author-body, .reader, .bk-cta-band, ' +
+    '.tax-card, .tax-step, .tax-split-intro, .tax-who-card, .tax-related-card, .faq, .tax-cta-inner'
   );
 
   if ('IntersectionObserver' in window) {

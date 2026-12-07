@@ -1095,10 +1095,10 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 }
 
 /* ---------- Hero ---------- */
-.podcast-hero { background: #0a0a0b; min-height: 560px; }
-.podcast-hero .page-hero-media { background-image: url("../assets/images/hero-podcast.webp"); background-position: right center; }
+.podcast-hero { background: #08162b; min-height: 560px; }
+.podcast-hero .page-hero-media { background-image: url("../assets/images/insights-hero.webp"); background-position: right center; }
 .podcast-hero .page-hero-media::before {
-  background: linear-gradient(90deg, rgba(10, 10, 11, .85) 0%, rgba(10, 10, 11, .45) 40%, rgba(10, 10, 11, 0) 65%);
+  background: linear-gradient(90deg, rgba(6, 16, 34, .7) 0%, rgba(6, 16, 34, .3) 40%, rgba(6, 16, 34, 0) 65%);
 }
 .podcast-hero .page-hero-title { max-width: 15ch; }
 
@@ -1237,7 +1237,7 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 
 @media (max-width: 1024px) {
   .podcast-hero .page-hero-media { background-position: 70% center; }
-  .podcast-hero .page-hero-media::before { background: linear-gradient(90deg, rgba(10, 10, 11, .94) 0%, rgba(10, 10, 11, .75) 55%, rgba(10, 10, 11, .3) 100%); }
+  .podcast-hero .page-hero-media::before { background: linear-gradient(90deg, rgba(6, 16, 34, .92) 0%, rgba(6, 16, 34, .7) 55%, rgba(6, 16, 34, .25) 100%); }
   .featured-card { grid-template-columns: 1fr; gap: 28px; }
   .ep-grid { grid-template-columns: repeat(2, 1fr); }
   .topic-grid { grid-template-columns: repeat(3, 1fr); }

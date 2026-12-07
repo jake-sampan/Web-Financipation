@@ -29,6 +29,33 @@
         ],
         "createdAt": "2026-12-07T15:36:12.906Z",
         "reason": "user-supplied design mockup for this homepage specifies it"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "about.html"
+        ],
+        "createdAt": "2026-12-07T15:51:37.466Z",
+        "reason": "user-supplied About page design mockup specifies it"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "about.html"
+        ],
+        "createdAt": "2026-12-07T15:51:37.645Z",
+        "reason": "user-supplied About page design mockup specifies it"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "about.html"
+        ],
+        "createdAt": "2026-12-07T15:51:37.825Z",
+        "reason": "user-supplied About page design mockup specifies it"
       }
     ]
   }

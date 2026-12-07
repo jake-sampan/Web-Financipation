@@ -715,19 +715,16 @@ button, input, select, textarea { font: inherit; }
 /* ---------- Mission ---------- */
 .mission {
   position: relative; overflow: hidden; color: #fff;
-  background: linear-gradient(100deg, #070b14 0%, #0c1528 55%, #0b1424 100%);
+  background: #021426;
   padding: 120px 0 170px;
 }
 .mission-media {
-  position: absolute; top: 0; bottom: 0; right: 0; width: 50%;
-  background: url("../assets/images/mission-building.webp") center / cover no-repeat;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 35%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 35%);
+  position: absolute; inset: 0;
+  background: url("../assets/images/mission-building.webp") right center / cover no-repeat;
 }
 .mission-inner { position: relative; z-index: 1; }
 .mission-title { font-family: var(--serif); font-weight: 700; font-size: clamp(32px, 3.8vw, 50px); line-height: 1.1; max-width: 18ch; }
 .mission-text { margin-top: 22px; max-width: 52ch; font-size: 17px; color: rgba(255, 255, 255, .84); }
-.mission-wave { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 160px; }
 
 /* ---------- Services (cards) ---------- */
 .support { background: #fff; padding: 104px 0 72px; }
@@ -831,7 +828,8 @@ button, input, select, textarea { font: inherit; }
   .founder-grid { grid-template-columns: 1fr; gap: 48px; }
   .founder-card { position: static; max-width: 360px; }
 
-  .mission-media { width: 100%; opacity: .35; -webkit-mask-image: none; mask-image: none; }
+  .mission-media { background-position: 78% center; }
+  .mission-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(2, 12, 26, .85) 0%, rgba(2, 12, 26, .55) 60%, rgba(2, 12, 26, .25) 100%); }
 
   .support-grid { grid-template-columns: 1fr; max-width: 620px; margin-inline: auto; }
 
@@ -850,6 +848,7 @@ button, input, select, textarea { font: inherit; }
   .founder-card { max-width: 300px; }
 
   .mission { padding: 80px 0 130px; }
+  .mission-media::after { background: linear-gradient(180deg, rgba(2, 12, 26, .82) 0%, rgba(2, 12, 26, .72) 70%, rgba(2, 12, 26, .35) 100%); }
   .mission-title br { display: none; }
 
   .support { padding: 72px 0 48px; }

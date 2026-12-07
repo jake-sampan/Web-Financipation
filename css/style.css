@@ -767,7 +767,7 @@ button, input, select, textarea { font: inherit; }
 .step p { margin-top: 8px; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
 
 /* ---------- Testimonials ---------- */
-.testimonials { background: #fff; padding: 40px 0 112px; }
+.testimonials { background: var(--light); padding: 104px 0; }
 .testimonials-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 56px; align-items: center; }
 .testimonials-title { font-family: var(--serif); font-weight: 800; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.1; letter-spacing: .03em; color: var(--black); }
 
@@ -857,7 +857,7 @@ button, input, select, textarea { font: inherit; }
   .step h3 { margin-top: 0; }
   .step p { margin-top: 4px; }
 
-  .testimonials { padding: 24px 0 80px; }
+  .testimonials { padding: 72px 0; }
   .slider { padding: 8px 0 0; border-left: 0; }
   .slider-mark { left: 0; }
   .slider-controls { position: static; transform: none; margin-top: 24px; }

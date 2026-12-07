@@ -56,6 +56,42 @@
         ],
         "createdAt": "2026-12-07T15:51:37.825Z",
         "reason": "user-supplied About page design mockup specifies it"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "insights.html"
+        ],
+        "createdAt": "2026-12-07T16:35:12.325Z",
+        "reason": "From the user's supplied Insights page mockup, which shows this exact treatment (italic red Freedom headline)"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "insights.html"
+        ],
+        "createdAt": "2026-12-07T16:35:12.466Z",
+        "reason": "From the user's supplied Insights page mockup, which shows this exact treatment (PODCAST SHOWCASE label above hero headline)"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "insights.html"
+        ],
+        "createdAt": "2026-12-07T16:35:12.594Z",
+        "reason": "From the user's supplied Insights page mockup, which shows this exact treatment (PODCAST and OUR SERVICES labels)"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "insights.html"
+        ],
+        "createdAt": "2026-12-07T16:35:17.835Z",
+        "reason": "Claude: .topic::after is a full-width bottom hover underline on a photo tile, not a side bar"
       }
     ]
   }

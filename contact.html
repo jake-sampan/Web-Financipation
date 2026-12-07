@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261208h">
+  <link rel="stylesheet" href="css/style.css?v=20261208i">
 </head>
 <body class="page-contact">
 
@@ -59,18 +59,26 @@
           <li><a href="about.html">About Us</a></li>
           <li class="has-dropdown">
             <button class="dropdown-toggle" aria-expanded="false">Services <svg class="ico-chev"><use href="#i-chevron"/></svg></button>
-            <ul class="dropdown">
-              <li><a href="index.html#services">Financial Consulting</a></li>
-              <li><a href="index.html#services">Bookkeeping</a></li>
-              <li><a href="index.html#services">Tax Preparation</a></li>
-            </ul>
+            <div class="dropdown mega">
+              <ul class="mega-list">
+                <li><a class="mega-item" href="index.html#services"><span class="mega-icon"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><span class="mega-text"><strong>Financial Consulting</strong><span>Personal strategies to manage, grow, and protect your wealth.</span></span></a></li>
+                <li><a class="mega-item" href="index.html#services"><span class="mega-icon"><svg aria-hidden="true"><use href="#i-layers"/></svg></span><span class="mega-text"><strong>Bookkeeping</strong><span>Organized, accurate records for individuals and businesses.</span></span></a></li>
+                <li><a class="mega-item" href="index.html#services"><span class="mega-icon"><svg aria-hidden="true"><use href="#i-tax"/></svg></span><span class="mega-text"><strong>Tax Preparation</strong><span>Stress-free, compliant filing that keeps more of what you earn.</span></span></a></li>
+              </ul>
+              <a class="mega-feature" href="contact.html#book">
+                <span class="mega-feature-kicker">Not sure where to start?</span>
+                <strong class="mega-feature-title">Book a one-on-one session</strong>
+                <span class="mega-feature-text">Get clear next steps for your money in a single conversation.</span>
+                <span class="mega-feature-cta">Book a Session <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              </a>
+            </div>
           </li>
           <li class="has-dropdown">
             <button class="dropdown-toggle" aria-expanded="false">Insights <svg class="ico-chev"><use href="#i-chevron"/></svg></button>
             <ul class="dropdown">
-              <li><a href="index.html#insights">Podcast</a></li>
-              <li><a href="index.html#insights">Articles</a></li>
-              <li><a href="index.html#insights">Guides</a></li>
+              <li><a href="insights.html">Podcast</a></li>
+              <li><a href="insights.html#episodes">Episodes</a></li>
+              <li><a href="insights.html#topics">Topics</a></li>
             </ul>
           </li>
           <li><a href="index.html#scholarship">Scholarship</a></li>
@@ -103,7 +111,7 @@
         <p class="page-hero-text">Practical financial education, personalized guidance, and real strategies to help you take control of your money, create opportunity, and build lasting financial freedom.</p>
         <div class="btn-row">
           <a href="#book" class="btn btn-red">Book a Session <svg class="ico"><use href="#i-arrow"/></svg></a>
-          <a href="index.html#insights" class="btn btn-outline-light">Explore Our Insights</a>
+          <a href="insights.html" class="btn btn-outline-light">Explore Our Insights</a>
         </div>
       </div>
     </section>
@@ -272,7 +280,7 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About Us</a></li>
           <li><a href="index.html#services">Services</a></li>
-          <li><a href="index.html#insights">Insights</a></li>
+          <li><a href="insights.html">Insights</a></li>
           <li><a href="index.html#scholarship">Scholarship</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -288,10 +296,10 @@
       <nav class="footer-col" aria-label="Resources">
         <h3>Resources</h3>
         <ul>
-          <li><a href="index.html#insights">Articles</a></li>
-          <li><a href="index.html#insights">Podcast</a></li>
-          <li><a href="index.html#insights">Guides</a></li>
-          <li><a href="index.html#insights">Video</a></li>
+          <li><a href="insights.html#episodes">Articles</a></li>
+          <li><a href="insights.html">Podcast</a></li>
+          <li><a href="insights.html#topics">Guides</a></li>
+          <li><a href="insights.html#episodes">Video</a></li>
         </ul>
       </nav>
       <div class="footer-col footer-contact">
@@ -313,6 +321,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261208" defer></script>
+  <script src="js/main.js?v=20261208c" defer></script>
 </body>
 </html>

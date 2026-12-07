@@ -283,6 +283,18 @@
     });
   });
 
+  // ---------- Episode sorting ----------
+  var sortSelect = document.getElementById('ep-sort');
+  var epGrid = document.querySelector('[data-episodes]');
+  if (sortSelect && epGrid) {
+    sortSelect.addEventListener('change', function () {
+      var dir = sortSelect.value === 'oldest' ? 1 : -1;
+      Array.prototype.slice.call(epGrid.children)
+        .sort(function (a, b) { return dir * (Number(a.dataset.ep) - Number(b.dataset.ep)); })
+        .forEach(function (card) { epGrid.appendChild(card); });
+    });
+  }
+
   // ---------- Footer year ----------
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
@@ -291,7 +303,8 @@
   var revealTargets = document.querySelectorAll(
     '.services-content, .services-media, .insights-intro, .episode, .scholarship-inner, .newsletter-panel, .stat, .cta-inner, ' +
     '.founder-card, .founder-content, .mission-inner, .section-head, .support-card, .approach-intro, .step, .testimonials-grid, .legacy-inner, ' +
-    '.form-card, .contact-side, .service-card, .statement-inner'
+    '.form-card, .contact-side, .service-card, .statement-inner, ' +
+    '.featured-card, .episodes-head, .ep-card, .topic, .pod-news-inner, .pod-services-intro, .mini-service'
   );
 
   if ('IntersectionObserver' in window) {

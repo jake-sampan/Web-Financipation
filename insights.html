@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Insights &amp; Podcast | Financipation</title>
+  <meta name="description" content="Listen to the Financipation podcast: practical money conversations on wealth building, taxes, entrepreneurship, and retirement to help you achieve financial freedom.">
+  <link rel="icon" type="image/webp" href="assets/images/logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261208i">
+</head>
+<body>
+
+  <!-- SVG icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-play-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V13M10 20V9M15 20V5M20 20v-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></g></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6M9 9h2"/></g></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="7.5" r="3"/><circle cx="5" cy="10" r="2.3"/><circle cx="19" cy="10" r="2.3"/><path d="M6.5 19a5.5 5.5 0 0 1 11 0M1.5 19a3.6 3.6 0 0 1 5-3.3M22.5 19a3.6 3.6 0 0 0-5-3.3"/></g></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 6.5C10 5 6.5 4.5 3 5v13c3.5-.5 7 0 9 1.5 2-1.5 5.5-2 9-1.5V5c-3.5-.5-7 0-9 1.5z"/><path d="M12 6.5v13M5.5 9h3.5M5.5 12h3.5M15 9h3.5M15 12h3.5"/></g></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2 9l10 5 10-5z"/><path d="M6 11v5c2 2 10 2 12 0v-5M22 9v6"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="currentColor"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3z" fill="currentColor"/></symbol>
+    <symbol id="i-spotify" viewBox="0 0 24 24"><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm4.8 15.2a.65.65 0 0 1-.9.2c-2.5-1.5-5.6-1.9-9.3-1a.65.65 0 1 1-.3-1.3c4-.9 7.5-.5 10.3 1.2.3.2.4.6.2.9zm1.3-2.9a.82.82 0 0 1-1.1.3c-2.8-1.7-7.2-2.2-10.5-1.2a.82.82 0 1 1-.5-1.6c3.8-1.1 8.6-.6 11.8 1.4.4.2.5.7.3 1.1zm.1-3c-3.4-2-9-2.2-12.2-1.2a1 1 0 1 1-.6-1.9c3.7-1.1 9.9-.9 13.8 1.4a1 1 0 0 1-1 1.7z" fill="currentColor"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10.3 3.5 10.3 6v2H8v3h2.3v11H14V11h2.6l.4-3z" fill="currentColor"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2 3.77-2 4 0 4.78 2.6 4.78 6V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z" fill="currentColor"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21.5 2.5 10.5 13.5M21.5 2.5l-7 19-4-8-8-4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></g><g fill="currentColor"><circle cx="8" cy="14" r="1.1"/><circle cx="12" cy="14" r="1.1"/><circle cx="16" cy="14" r="1.1"/><circle cx="8" cy="17.5" r="1.1"/><circle cx="12" cy="17.5" r="1.1"/></g></symbol>
+    <symbol id="i-tax" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.5 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14.5 2.5V8H20"/></g><text x="12" y="16.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="5.6" font-weight="700" fill="currentColor">TAX</text></symbol>
+    <symbol id="i-book-solid" viewBox="0 0 24 24"><path d="M2 5.2c3.6-.7 7-.2 9.2 1.6V20c-2.3-1.6-5.6-2-9.2-1.4zM22 5.2c-3.6-.7-7-.2-9.2 1.6V20c2.3-1.6 5.6-2 9.2-1.4z" fill="currentColor"/></symbol>
+    <symbol id="i-growth" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3" y="15" width="3.2" height="6" rx=".6"/><rect x="8.2" y="12" width="3.2" height="9" rx=".6"/><rect x="13.4" y="9" width="3.2" height="12" rx=".6"/><rect x="18.6" y="6" width="3.2" height="15" rx=".6"/></g><path d="M3 10.5 9 6l4 2.5L20.5 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.5 3h4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></g></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mind" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M12 3c-3 3-3 15 0 18M12 3c3 3 3 15 0 18"/></g></symbol>
+    <symbol id="i-umbrella" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 0 1 20 0z"/><path d="M12 12v7a2 2 0 0 1-4 0M12 2v1"/></g></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M2.5 12.5h19M10.5 12.5v2h3v-2"/></g></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== HEADER ========== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Financipation home">
+        <img src="assets/images/logo.webp" alt="Financipation — Financial Emancipation Through Knowledge" width="210" height="46">
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li class="has-dropdown">
+            <button class="dropdown-toggle" aria-expanded="false">Services <svg class="ico-chev"><use href="#i-chevron"/></svg></button>
+            <div class="dropdown mega">
+              <ul class="mega-list">
+                <li><a class="mega-item" href="index.html#services"><span class="mega-icon"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><span class="mega-text"><strong>Financial Consulting</strong><span>Personal strategies to manage, grow, and protect your wealth.</span></span></a></li>
+                <li><a class="mega-item" href="index.html#services"><span class="mega-icon"><svg aria-hidden="true"><use href="#i-layers"/></svg></span><span class="mega-text"><strong>Bookkeeping</strong><span>Organized, accurate records for individuals and businesses.</span></span></a></li>
+                <li><a class="mega-item" href="index.html#services"><span class="mega-icon"><svg aria-hidden="true"><use href="#i-tax"/></svg></span><span class="mega-text"><strong>Tax Preparation</strong><span>Stress-free, compliant filing that keeps more of what you earn.</span></span></a></li>
+              </ul>
+              <a class="mega-feature" href="contact.html#book">
+                <span class="mega-feature-kicker">Not sure where to start?</span>
+                <strong class="mega-feature-title">Book a one-on-one session</strong>
+                <span class="mega-feature-text">Get clear next steps for your money in a single conversation.</span>
+                <span class="mega-feature-cta">Book a Session <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              </a>
+            </div>
+          </li>
+          <li class="has-dropdown">
+            <button class="dropdown-toggle is-active" aria-expanded="false">Insights <svg class="ico-chev"><use href="#i-chevron"/></svg></button>
+            <ul class="dropdown">
+              <li><a href="insights.html">Podcast</a></li>
+              <li><a href="insights.html#episodes">Episodes</a></li>
+              <li><a href="insights.html#topics">Topics</a></li>
+            </ul>
+          </li>
+          <li><a href="index.html#scholarship">Scholarship</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="#" class="btn btn-outline-light btn-sm">Sign In</a>
+          <a href="index.html#newsletter" class="btn btn-red btn-sm">Subscribe</a>
+        </div>
+        <div class="nav-meta">
+          <a href="mailto:hello@financipation.com">hello@financipation.com</a>
+          <ul class="socials" aria-label="Social media">
+            <li><a href="#" aria-label="YouTube"><svg><use href="#i-youtube"/></svg></a></li>
+            <li><a href="#" aria-label="Spotify"><svg><use href="#i-spotify"/></svg></a></li>
+            <li><a href="#" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a></li>
+            <li><a href="#" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ========== HERO ========== -->
+    <section class="page-hero podcast-hero">
+      <div class="page-hero-media" aria-hidden="true"></div>
+      <div class="container page-hero-inner">
+        <p class="eyebrow eyebrow-light eyebrow-under">Podcast Showcase</p>
+        <h1 class="page-hero-title">Conversations That Build Financial <em>Freedom</em>.</h1>
+        <p class="page-hero-text">Practical money conversations on wealth building, taxes, entrepreneurship, and real-world financial guidance to help you achieve financial emancipation through knowledge.</p>
+        <div class="btn-row">
+          <a href="#episodes" class="btn btn-red">Listen to the Podcast <svg class="ico"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FEATURED EPISODE ========== -->
+    <section class="featured" id="podcast" aria-labelledby="featured-title">
+      <div class="container">
+        <h2 class="section-title title-underline" id="featured-title">Featured Episode</h2>
+        <article class="featured-card">
+          <a href="#" class="featured-media" aria-label="Play episode 124: The Financial Blueprint for Lasting Freedom">
+            <img src="assets/images/hero-podcast.webp" alt="" width="1860" height="640" loading="lazy">
+            <span class="badge">Featured Episode</span>
+            <span class="play-btn play-btn-lg"><svg><use href="#i-play"/></svg></span>
+            <span class="duration">46:28</span>
+          </a>
+          <div class="featured-body">
+            <p class="ep-kicker"><span>Podcast</span> Ep. 124</p>
+            <h3>The Financial Blueprint for Lasting Freedom</h3>
+            <p>A practical, step-by-step framework to build wealth, reduce taxes, grow income, and create long-term financial freedom through knowledge, discipline, and smart strategy.</p>
+            <div class="featured-actions">
+              <a href="#" class="btn btn-red btn-sm"><svg class="ico"><use href="#i-play"/></svg> Listen Now</a>
+              <a href="#" class="btn btn-outline-dark btn-sm"><svg class="ico ico-yt"><use href="#i-youtube"/></svg> Watch on YouTube</a>
+              <a href="#" class="text-link">Episode Details <svg class="ico"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== EPISODES ========== -->
+    <section class="episodes" id="episodes" aria-labelledby="episodes-title">
+      <div class="container">
+        <div class="episodes-head">
+          <div>
+            <p class="eyebrow eyebrow-red eyebrow-after">Podcast</p>
+            <h2 class="section-title" id="episodes-title">Podcast Episodes</h2>
+            <p class="episodes-lead">Real conversations and practical insights on wealth, taxes, business, and financial freedom.</p>
+          </div>
+          <div class="sort">
+            <label for="ep-sort">Sort by:</label>
+            <div class="select-wrap">
+              <select id="ep-sort">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+              </select>
+              <svg class="ico-chev"><use href="#i-chevron"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <ul class="ep-grid" data-episodes>
+          <li class="ep-card" data-ep="123">
+            <a href="#" class="ep-media" aria-label="Play episode 123">
+              <img src="assets/images/about-hero.webp" alt="" width="1672" height="941" loading="lazy">
+              <span class="play-btn"><svg><use href="#i-play"/></svg></span>
+              <span class="duration">38:17</span>
+            </a>
+            <div class="ep-body">
+              <p class="ep-meta">Ep. 123 <span>Jan 15, 2025</span></p>
+              <h3>A Wealth Mindset: Rewiring Your Beliefs About Money</h3>
+              <p>How to shift your money mindset, overcome limiting beliefs, and build the habits of wealth creators.</p>
+              <div class="ep-actions">
+                <a href="#" class="ep-listen"><svg><use href="#i-headphones"/></svg> Listen Now <svg><use href="#i-arrow"/></svg></a>
+                <a href="#" class="ep-watch"><svg><use href="#i-play"/></svg> Watch</a>
+                <button type="button" class="ep-more" aria-label="More options"><svg><use href="#i-more"/></svg></button>
+              </div>
+            </div>
+          </li>
+          <li class="ep-card" data-ep="122">
+            <a href="#" class="ep-media" aria-label="Play episode 122">
+              <img src="assets/images/podcast-thumb-books.webp" alt="" width="270" height="130" loading="lazy">
+              <span class="play-btn"><svg><use href="#i-play"/></svg></span>
+              <span class="duration">42:06</span>
+            </a>
+            <div class="ep-body">
+              <p class="ep-meta">Ep. 122 <span>Jan 8, 2025</span></p>
+              <h3>Taxes Made Simple: Legal Strategies to Keep More of Your Money</h3>
+              <p>Practical, legal tax strategies for individuals and business owners to reduce what you owe and build long-term wealth.</p>
+              <div class="ep-actions">
+                <a href="#" class="ep-listen"><svg><use href="#i-headphones"/></svg> Listen Now <svg><use href="#i-arrow"/></svg></a>
+                <a href="#" class="ep-watch"><svg><use href="#i-play"/></svg> Watch</a>
+                <button type="button" class="ep-more" aria-label="More options"><svg><use href="#i-more"/></svg></button>
+              </div>
+            </div>
+          </li>
+          <li class="ep-card" data-ep="121">
+            <a href="#" class="ep-media" aria-label="Play episode 121">
+              <img src="assets/images/services-building.webp" alt="" width="570" height="442" loading="lazy">
+              <span class="play-btn"><svg><use href="#i-play"/></svg></span>
+              <span class="duration">44:30</span>
+            </a>
+            <div class="ep-body">
+              <p class="ep-meta">Ep. 121 <span>Dec 30, 2024</span></p>
+              <h3>From Idea to Income: Financial Strategies for Entrepreneurs</h3>
+              <p>The key money moves every entrepreneur should make — from startup funding to cash flow, profitability, and long-term growth.</p>
+              <div class="ep-actions">
+                <a href="#" class="ep-listen"><svg><use href="#i-headphones"/></svg> Listen Now <svg><use href="#i-arrow"/></svg></a>
+                <a href="#" class="ep-watch"><svg><use href="#i-play"/></svg> Watch</a>
+                <button type="button" class="ep-more" aria-label="More options"><svg><use href="#i-more"/></svg></button>
+              </div>
+            </div>
+          </li>
+          <li class="ep-card" data-ep="120">
+            <a href="#" class="ep-media" aria-label="Play episode 120">
+              <img src="assets/images/contact-hero.webp" alt="" width="2000" height="1058" loading="lazy">
+              <span class="play-btn"><svg><use href="#i-play"/></svg></span>
+              <span class="duration">39:14</span>
+            </a>
+            <div class="ep-body">
+              <p class="ep-meta">Ep. 120 <span>Dec 23, 2024</span></p>
+              <h3>Retirement by Design: How to Build a Future of Financial Independence</h3>
+              <p>A clear, realistic plan to save, invest, and create retirement income that gives you freedom and peace of mind.</p>
+              <div class="ep-actions">
+                <a href="#" class="ep-listen"><svg><use href="#i-headphones"/></svg> Listen Now <svg><use href="#i-arrow"/></svg></a>
+                <a href="#" class="ep-watch"><svg><use href="#i-play"/></svg> Watch</a>
+                <button type="button" class="ep-more" aria-label="More options"><svg><use href="#i-more"/></svg></button>
+              </div>
+            </div>
+          </li>
+          <li class="ep-card" data-ep="119">
+            <a href="#" class="ep-media" aria-label="Play episode 119">
+              <img src="assets/images/mission-building.webp" alt="" width="924" height="633" loading="lazy">
+              <span class="play-btn"><svg><use href="#i-play"/></svg></span>
+              <span class="duration">36:52</span>
+            </a>
+            <div class="ep-body">
+              <p class="ep-meta">Ep. 119 <span>Dec 16, 2024</span></p>
+              <h3>Wealth Building vs. Tax Burden: Finding the Right Balance</h3>
+              <p>How to grow your wealth aggressively while staying tax-efficient and compliant, with real-world examples and strategies.</p>
+              <div class="ep-actions">
+                <a href="#" class="ep-listen"><svg><use href="#i-headphones"/></svg> Listen Now <svg><use href="#i-arrow"/></svg></a>
+                <a href="#" class="ep-watch"><svg><use href="#i-play"/></svg> Watch</a>
+                <button type="button" class="ep-more" aria-label="More options"><svg><use href="#i-more"/></svg></button>
+              </div>
+            </div>
+          </li>
+          <li class="ep-card" data-ep="118">
+            <a href="#" class="ep-media" aria-label="Play episode 118">
+              <img src="assets/images/podcast-thumb-laptop.webp" alt="" width="275" height="130" loading="lazy">
+              <span class="play-btn"><svg><use href="#i-play"/></svg></span>
+              <span class="duration">41:09</span>
+            </a>
+            <div class="ep-body">
+              <p class="ep-meta">Ep. 118 <span>Dec 9, 2024</span></p>
+              <h3>The 5 Money Moves to Reach Financial Freedom Faster</h3>
+              <p>Five high-impact financial moves you can make today to build wealth, increase financial security, and create more life choices.</p>
+              <div class="ep-actions">
+                <a href="#" class="ep-listen"><svg><use href="#i-headphones"/></svg> Listen Now <svg><use href="#i-arrow"/></svg></a>
+                <a href="#" class="ep-watch"><svg><use href="#i-play"/></svg> Watch</a>
+                <button type="button" class="ep-more" aria-label="More options"><svg><use href="#i-more"/></svg></button>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== TOPICS ========== -->
+    <section class="topics" id="topics" aria-labelledby="topics-title">
+      <div class="container">
+        <div class="topics-head">
+          <h2 class="section-title title-underline" id="topics-title">Explore Podcast Topics</h2>
+          <a href="#episodes" class="text-link">View All Topics <svg class="ico"><use href="#i-arrow"/></svg></a>
+        </div>
+        <ul class="topic-grid">
+          <li><a href="#episodes" class="topic"><img src="assets/images/mission-building.webp" alt="" loading="lazy"><svg class="topic-icon"><use href="#i-growth"/></svg><span>Wealth Building</span></a></li>
+          <li><a href="#episodes" class="topic"><img src="assets/images/about-hero.webp" alt="" loading="lazy"><svg class="topic-icon"><use href="#i-mind"/></svg><span>Money Mindset</span></a></li>
+          <li><a href="#episodes" class="topic"><img src="assets/images/podcast-thumb-books.webp" alt="" loading="lazy"><svg class="topic-icon"><use href="#i-tax"/></svg><span>Taxes</span></a></li>
+          <li><a href="#episodes" class="topic"><img src="assets/images/contact-hero.webp" alt="" loading="lazy"><svg class="topic-icon"><use href="#i-umbrella"/></svg><span>Retirement</span></a></li>
+          <li><a href="#episodes" class="topic"><img src="assets/images/services-building.webp" alt="" loading="lazy"><svg class="topic-icon"><use href="#i-briefcase"/></svg><span>Business Finance</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== PODCAST NEWSLETTER ========== -->
+    <section class="pod-news" id="newsletter" aria-labelledby="pod-news-title">
+      <div class="container pod-news-inner">
+        <h2 class="pod-news-title" id="pod-news-title">Get Podcast Updates in Your Inbox.</h2>
+        <p class="pod-news-text">Subscribe to the Financipation newsletter for new podcast episodes, exclusive insights, and practical strategies for building lasting financial freedom.</p>
+        <form class="newsletter-form pod-news-form" novalidate>
+          <label for="nl-email" class="sr-only">Email address</label>
+          <div class="input-icon">
+            <svg><use href="#i-mail"/></svg>
+            <input type="email" id="nl-email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+          </div>
+          <button type="submit" class="btn btn-red">Subscribe</button>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </form>
+        <ul class="perks">
+          <li><svg><use href="#i-check"/></svg> New episodes</li>
+          <li><svg><use href="#i-check"/></svg> Top insights</li>
+          <li><svg><use href="#i-check"/></svg> Special resources</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== SERVICES ========== -->
+    <section class="pod-services" aria-labelledby="pod-services-title">
+      <div class="container pod-services-grid">
+        <div class="pod-services-intro">
+          <p class="eyebrow eyebrow-red">Our Services</p>
+          <h2 class="section-title" id="pod-services-title">Put Insights Into Action.</h2>
+          <p>Go beyond the podcast. Financipation also provides professional services to help you organize, grow, and protect your finances.</p>
+        </div>
+        <a href="contact.html?service=Financial%20Consulting#message" class="mini-service">
+          <svg class="mini-service-icon"><use href="#i-growth"/></svg>
+          <h3>Financial Consulting</h3>
+          <p>Personalized financial guidance to help you set goals, make smarter decisions, and build long-term wealth.</p>
+          <span class="text-link">Learn More <svg class="ico"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a href="contact.html?service=Bookkeeping#message" class="mini-service">
+          <svg class="mini-service-icon"><use href="#i-layers"/></svg>
+          <h3>Bookkeeping</h3>
+          <p>Accurate, reliable bookkeeping to keep your finances organized, clear, and ready for growth.</p>
+          <span class="text-link">Learn More <svg class="ico"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a href="contact.html?service=Tax%20Preparation#message" class="mini-service">
+          <svg class="mini-service-icon"><use href="#i-doc"/></svg>
+          <h3>Tax Preparation</h3>
+          <p>Professional, compliant tax preparation to help you file with confidence and keep more of your money.</p>
+          <span class="text-link">Learn More <svg class="ico"><use href="#i-arrow"/></svg></span>
+        </a>
+      </div>
+      <svg class="pod-services-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="podRed" x1="0" x2="1">
+            <stop offset="0" stop-color="#e3121c" stop-opacity=".2"/><stop offset=".5" stop-color="#e3121c"/><stop offset="1" stop-color="#9c0d14"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 70 C 300 30, 600 120, 940 96 S 1320 30, 1440 20 V120 H0z" fill="url(#podRed)"/>
+        <path d="M0 104 C 340 80, 660 130, 990 116 S 1340 92, 1440 84 V120 H0z" fill="#0a0d12"/>
+      </svg>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/images/logo.webp" alt="Financipation" width="210" height="46" loading="lazy">
+        <p>Empowering individuals, families, and entrepreneurs with practical financial education, expert guidance, and real-world strategies to build a more secure and independent future.</p>
+        <ul class="socials" aria-label="Social media">
+          <li><a href="#" aria-label="YouTube"><svg><use href="#i-youtube"/></svg></a></li>
+          <li><a href="#" aria-label="Spotify"><svg><use href="#i-spotify"/></svg></a></li>
+          <li><a href="#" aria-label="Facebook"><svg><use href="#i-facebook"/></svg></a></li>
+          <li><a href="#" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a></li>
+          <li><a href="#" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="insights.html">Insights</a></li>
+          <li><a href="index.html#scholarship">Scholarship</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Our services">
+        <h3>Our Services</h3>
+        <ul>
+          <li><a href="index.html#services">Financial Consulting</a></li>
+          <li><a href="index.html#services">Bookkeeping</a></li>
+          <li><a href="index.html#services">Tax Preparation</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Resources">
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="insights.html#episodes">Articles</a></li>
+          <li><a href="insights.html">Podcast</a></li>
+          <li><a href="insights.html#topics">Guides</a></li>
+          <li><a href="insights.html#episodes">Video</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col footer-contact">
+        <h3>Get in Touch</h3>
+        <ul>
+          <li><svg><use href="#i-pin"/></svg> Philippines</li>
+          <li><svg><use href="#i-mail"/></svg> <a href="mailto:hello@financipation.com">hello@financipation.com</a></li>
+          <li><svg><use href="#i-phone"/></svg> <a href="tel:+639171234567">+63 917 123 4567</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2025</span> Financipation. All Rights Reserved.</p>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=20261208c" defer></script>
+</body>
+</html>

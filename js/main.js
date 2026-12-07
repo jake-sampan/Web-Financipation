@@ -295,6 +295,34 @@
     });
   }
 
+  // ---------- Article filters ----------
+  var filterGroup = document.querySelector('[data-article-filters]');
+  var articleGrid = document.querySelector('[data-article-grid]');
+  if (filterGroup && articleGrid) {
+    var pills = filterGroup.querySelectorAll('[data-filter]');
+    var articles = articleGrid.querySelectorAll('[data-category]');
+    var countMsg = document.querySelector('[data-article-count]');
+    var emptyMsg = document.querySelector('[data-article-empty]');
+
+    filterGroup.addEventListener('click', function (e) {
+      var pill = e.target.closest('[data-filter]');
+      if (!pill) return;
+      var filter = pill.getAttribute('data-filter');
+      var shown = 0;
+      pills.forEach(function (p) { p.setAttribute('aria-pressed', String(p === pill)); });
+      articles.forEach(function (card) {
+        var match = filter === 'all' || card.getAttribute('data-category') === filter;
+        card.hidden = !match;
+        if (match) { shown++; card.classList.add('is-visible'); }
+      });
+      if (emptyMsg) emptyMsg.hidden = shown > 0;
+      if (countMsg) {
+        countMsg.textContent = 'Showing ' + shown + (shown === 1 ? ' article' : ' articles') +
+          (filter === 'all' ? '' : ' in ' + pill.textContent.trim());
+      }
+    });
+  }
+
   // ---------- Footer year ----------
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
@@ -304,7 +332,8 @@
     '.services-content, .services-media, .insights-intro, .episode, .scholarship-inner, .newsletter-panel, .stat, .cta-inner, ' +
     '.founder-card, .founder-content, .mission-inner, .section-head, .support-card, .approach-intro, .step, .testimonials-grid, .legacy-inner, ' +
     '.form-card, .contact-side, .service-card, .statement-inner, ' +
-    '.featured-card, .episodes-head, .ep-card, .topic, .pod-news-inner, .pod-services-intro, .mini-service'
+    '.featured-card, .episodes-head, .ep-card, .topic, .pod-news-inner, .pod-services-intro, .mini-service, ' +
+    '.art-lead, .art-side, .art-card, .art-news-inner'
   );
 
   if ('IntersectionObserver' in window) {

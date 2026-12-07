@@ -1261,3 +1261,22 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
   .pod-services-grid { grid-template-columns: 1fr; }
   .pod-services-wave { height: 70px; }
 }
+
+/* ---------- Nav item that is both a page link and a dropdown (Insights) ---------- */
+.has-link { display: flex; align-items: center; gap: 2px; }
+.has-link > .dropdown-toggle { padding: 8px 2px; }
+.has-link > .dropdown-toggle::after { display: none; }
+.has-link:hover > .nav-parent::after { transform: scaleX(1); }
+
+@media (max-width: 1024px) {
+  .has-link { flex-wrap: wrap; align-items: center; gap: 0; }
+  .nav-list > li.has-link > .nav-parent { width: auto; flex: 1; }
+  .has-link > .dropdown-toggle {
+    width: 48px; height: 48px; flex: none; padding: 0; justify-content: center; align-items: center;
+    border-radius: 10px;
+  }
+  .has-link > .dropdown-toggle::before { display: none; }
+  .has-link > .dropdown-toggle .ico-chev { margin: 0; }
+  .has-link > .dropdown-toggle:hover { background: rgba(255, 255, 255, .06); }
+  .has-link > .dropdown { flex-basis: 100%; }
+}

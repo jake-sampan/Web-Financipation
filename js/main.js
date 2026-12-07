@@ -170,6 +170,119 @@
     restart();
   });
 
+  // ---------- Contact form ----------
+  var contactForm = document.getElementById('contact-form');
+  if (contactForm) {
+    var fields = {
+      name: { el: contactForm.querySelector('#cf-name'), msg: 'Please enter your full name.', test: function (v) { return v.length >= 2; } },
+      email: { el: contactForm.querySelector('#cf-email'), msg: 'Please enter a valid email address, like name@example.com.', test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); } },
+      phone: { el: contactForm.querySelector('#cf-phone'), msg: 'Please enter a valid phone number (at least 7 digits).', test: function (v) { return /^[+()\d\s.-]+$/.test(v) && v.replace(/\D/g, '').length >= 7; } },
+      service: { el: contactForm.querySelector('#cf-service'), msg: 'Please choose the service you need.', test: function (v) { return !!v; } },
+      message: { el: contactForm.querySelector('#cf-message'), msg: 'Please tell us a little about how we can help (at least 10 characters).', test: function (v) { return v.length >= 10; } }
+    };
+    var statusBox = contactForm.querySelector('.form-status');
+    var counter = contactForm.querySelector('[data-count]');
+
+    function check(key, show) {
+      var f = fields[key];
+      var value = f.el.value.trim();
+      var ok = f.test(value);
+      var err = document.getElementById(f.el.id + '-error');
+      var wrap = f.el.closest('.field');
+      if (show) {
+        err.textContent = ok ? '' : f.msg;
+        if (ok) f.el.removeAttribute('aria-invalid'); else f.el.setAttribute('aria-invalid', 'true');
+        f.el.setAttribute('aria-describedby', err.id);
+      }
+      wrap.classList.toggle('is-valid', ok && show);
+      return ok;
+    }
+
+    Object.keys(fields).forEach(function (key) {
+      var el = fields[key].el;
+      el.addEventListener('blur', function () { if (el.value.trim() || el.dataset.touched) { el.dataset.touched = '1'; check(key, true); } });
+      el.addEventListener('input', function () { if (el.dataset.touched) check(key, true); });
+      el.addEventListener('change', function () { el.dataset.touched = '1'; check(key, true); });
+    });
+
+    fields.message.el.addEventListener('input', function () { counter.textContent = fields.message.el.value.length; });
+
+    // Pre-select a service from ?service=... or from the service cards
+    function pickService(name, flash) {
+      var select = fields.service.el;
+      var match = Array.prototype.some.call(select.options, function (o) { return o.value === name; });
+      if (!match) return;
+      select.value = name;
+      select.dataset.touched = '1';
+      check('service', true);
+      if (flash) {
+        var wrap = select.closest('.select-wrap');
+        wrap.classList.remove('is-flash'); void wrap.offsetWidth; wrap.classList.add('is-flash');
+      }
+    }
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('service')) pickService(params.get('service'), false);
+    document.querySelectorAll('[data-service]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        pickService(link.getAttribute('data-service'), true);
+        setTimeout(function () { fields.name.el.focus({ preventScroll: true }); }, 600);
+      });
+    });
+
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      statusBox.className = 'form-status';
+      statusBox.textContent = '';
+      var firstBad = null;
+      Object.keys(fields).forEach(function (key) {
+        fields[key].el.dataset.touched = '1';
+        if (!check(key, true) && !firstBad) firstBad = fields[key].el;
+      });
+      if (firstBad) {
+        statusBox.classList.add('is-error');
+        statusBox.textContent = 'Please fix the highlighted fields and try again.';
+        firstBad.focus();
+        return;
+      }
+
+      var v = function (k) { return fields[k].el.value.trim(); };
+      var to = contactForm.getAttribute('data-to');
+      var subject = 'Website enquiry: ' + v('service') + ' (' + v('name') + ')';
+      var body = 'Name: ' + v('name') + '\nEmail: ' + v('email') + '\nPhone: ' + v('phone') +
+        '\nService: ' + v('service') + '\n\n' + v('message');
+      // TODO: replace with a form service (e.g. Formspree) so messages send without opening an email app.
+      window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+      statusBox.classList.add('is-success');
+      statusBox.innerHTML = 'Your email app should now open with your message ready to send. ' +
+        'If it didn\u2019t, email us directly at <a href="mailto:' + to + '"><strong>' + to + '</strong></a>.';
+    });
+  }
+
+  // ---------- Copy buttons ----------
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    var label = btn.innerHTML;
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var text = btn.getAttribute('data-copy');
+      var done = function () {
+        btn.classList.add('is-copied');
+        btn.innerHTML = 'Copied!';
+        setTimeout(function () { btn.classList.remove('is-copied'); btn.innerHTML = label; }, 2000);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      } else {
+        var t = document.createElement('textarea');
+        t.value = text; t.setAttribute('readonly', ''); t.style.position = 'absolute'; t.style.left = '-9999px';
+        document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); done(); } catch (err) {}
+        document.body.removeChild(t);
+      }
+    });
+  });
+
   // ---------- Footer year ----------
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
@@ -177,7 +290,8 @@
   // ---------- Reveal on scroll ----------
   var revealTargets = document.querySelectorAll(
     '.services-content, .services-media, .insights-intro, .episode, .scholarship-inner, .newsletter-panel, .stat, .cta-inner, ' +
-    '.founder-card, .founder-content, .mission-inner, .section-head, .support-card, .approach-intro, .step, .testimonials-grid, .legacy-inner'
+    '.founder-card, .founder-content, .mission-inner, .section-head, .support-card, .approach-intro, .step, .testimonials-grid, .legacy-inner, ' +
+    '.form-card, .contact-side, .service-card, .statement-inner'
   );
 
   if ('IntersectionObserver' in window) {

@@ -294,7 +294,7 @@ button, input, select, textarea { font: inherit; }
 }
 .scholarship-media {
   position: absolute; top: 0; bottom: 0; right: 0; width: 54%;
-  background: url("../assets/images/scholarship-graduate.png") left top / cover no-repeat;
+  background: url("../assets/images/scholarship-graduate.webp") left top / cover no-repeat;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%);
   mask-image: linear-gradient(90deg, transparent 0, #000 22%);
 }
@@ -360,7 +360,7 @@ button, input, select, textarea { font: inherit; }
    CTA
    ========================================================================== */
 .cta {
-  background: #f4f4f5 url("../assets/images/cta-background.png") center bottom / cover no-repeat;
+  background: #f4f4f5 url("../assets/images/cta-background.webp") center bottom / cover no-repeat;
   padding: 96px 0 200px;
   text-align: center;
 }
@@ -372,7 +372,7 @@ button, input, select, textarea { font: inherit; }
    Footer
    ========================================================================== */
 .site-footer {
-  background: #0a0d12 url("../assets/images/footer-background.png") center bottom / cover no-repeat;
+  background: #0a0d12 url("../assets/images/footer-background.webp") center bottom / cover no-repeat;
   color: rgba(255, 255, 255, .82); font-size: 14px;
   padding-top: 72px;
 }
@@ -664,7 +664,7 @@ button, input, select, textarea { font: inherit; }
 }
 .mission-media {
   position: absolute; top: 0; bottom: 0; right: 0; width: 50%;
-  background: url("../assets/images/mission-building.jpg") center / cover no-repeat;
+  background: url("../assets/images/mission-building.webp") center / cover no-repeat;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 35%);
   mask-image: linear-gradient(90deg, transparent 0, #000 35%);
 }
@@ -828,7 +828,7 @@ button, input, select, textarea { font: inherit; }
 .contact-hero { background: #1b2733; min-height: 640px; }
 .contact-hero .page-hero-media {
   width: 100%;
-  background-image: url("../assets/images/contact-hero.jpg");
+  background-image: url("../assets/images/contact-hero.webp");
   background-position: 75% center;
 }
 .contact-hero .page-hero-media::before {
@@ -966,7 +966,7 @@ button, input, select, textarea { font: inherit; }
 /* ---------- Statement band ---------- */
 .statement {
   position: relative; overflow: hidden; color: #fff; text-align: center;
-  background: #06090f url("../assets/images/dark-wave-bg.jpg") center bottom / cover no-repeat;
+  background: #06090f url("../assets/images/dark-wave-bg.webp") center bottom / cover no-repeat;
   padding: 120px 0 150px;
 }
 .statement-wave { position: absolute; top: 0; left: 0; width: min(46%, 640px); height: 220px; pointer-events: none; }

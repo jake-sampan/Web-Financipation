@@ -818,7 +818,19 @@ button, input, select, textarea { font: inherit; }
 /* ==========================================================================
    Contact page
    ========================================================================== */
-.contact-hero .page-hero-media { background-position: center 40%; }
+.contact-hero { background: #1b2733; min-height: 640px; }
+.contact-hero .page-hero-media {
+  width: 100%;
+  background-image: url("../assets/images/contact-hero.jpg");
+  background-position: 75% center;
+}
+.contact-hero .page-hero-media::before {
+  background: linear-gradient(90deg, rgba(12, 20, 30, .7) 0%, rgba(12, 20, 30, .35) 38%, rgba(12, 20, 30, 0) 60%);
+}
+@media (max-width: 1024px) {
+  .contact-hero .page-hero-media { background-position: 78% center; }
+  .contact-hero .page-hero-media::before { background: linear-gradient(90deg, rgba(12, 20, 30, .85) 0%, rgba(12, 20, 30, .55) 60%, rgba(12, 20, 30, .25) 100%); }
+}
 .contact-hero .page-hero-title { max-width: 14ch; }
 
 .title-underline::after {

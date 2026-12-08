@@ -1568,8 +1568,10 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 
 .glance-title { margin-bottom: 22px; font-size: 13px; color: var(--black); }
 .glance-list { display: grid; gap: 16px; }
-.glance-list li { display: grid; grid-template-columns: 26px 1fr; gap: 14px; align-items: start; }
-.glance-list svg { width: 24px; height: 24px; color: var(--red); margin-top: 1px; }
+.glance-list li { display: grid; grid-template-columns: 26px 1fr; gap: 14px; align-items: start; transition: translate .3s var(--ease); }
+.glance-list li:hover { translate: 0 -4px; }
+.glance-list svg { width: 24px; height: 24px; color: var(--red); margin-top: 1px; transition: scale .25s var(--ease), color .25s var(--ease); }
+.glance-list li:hover svg { scale: 1.12; color: var(--red-dark); }
 .glance-list p { font-size: 14.5px; line-height: 1.5; color: var(--muted); }
 .glance-list strong { color: var(--black); font-weight: 700; }
 

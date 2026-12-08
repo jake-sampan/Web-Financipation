@@ -1749,15 +1749,12 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
    ========================================================================== */
 
 /* ---------- Hero ---------- */
-/* TODO: swap the gradient treatment for the real laptop/desk photo (assets/images/tax-preparation-hero.webp) */
 .tax-hero { background: #07090d; min-height: 580px; }
 .tax-hero .page-hero-media {
-  background:
-    radial-gradient(55% 80% at 82% 45%, rgba(227, 18, 28, .28), rgba(227, 18, 28, 0) 70%),
-    #07090d url("../assets/images/dark-wave-bg.webp") center bottom / cover no-repeat;
+  background: #07090d url("../assets/images/tax-preparation-hero.webp") right center / cover no-repeat;
 }
 .tax-hero .page-hero-media::before {
-  background: linear-gradient(90deg, rgba(5, 6, 8, .92) 0%, rgba(5, 6, 8, .6) 45%, rgba(5, 6, 8, 0) 80%);
+  background: linear-gradient(90deg, rgba(5, 6, 8, .8) 0%, rgba(5, 6, 8, .4) 36%, rgba(5, 6, 8, 0) 60%);
 }
 .tax-hero .page-hero-title { max-width: none; }
 .tax-hero .page-hero-title em,
@@ -1916,6 +1913,8 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 }
 @media (max-width: 720px) {
   .tax-hero { min-height: 0; }
+  .tax-hero .page-hero-media { background-image: url("../assets/images/tax-preparation-hero-mobile.webp"); background-position: 72% center; }
+  .tax-hero .page-hero-media::before { background: linear-gradient(180deg, rgba(5, 6, 8, .6) 0%, rgba(5, 6, 8, .9) 100%); }
   .tax-services, .tax-process { padding: 72px 0; }
   .tax-card { padding: 26px 22px 24px; }
   .tax-steps { grid-template-columns: 1fr; gap: 0; margin-top: 40px; }

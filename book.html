@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261208y">
+  <link rel="stylesheet" href="css/style.css?v=20261208bk2">
 </head>
 <body>
 
@@ -141,27 +141,8 @@
           </div>
         </div>
 
-        <!-- TODO: swap the CSS-built covers below for the real book cover WebP (e.g. assets/images/book-cover.webp) once available -->
-        <div class="bk-hero-visual" role="img" aria-label="The book Scholarships: The Golden Road to Free Money by Christopher Phelps, MBA, standing beside two stacked copies">
-          <div class="bk-stack" aria-hidden="true">
-            <div class="bk-flat"><img src="assets/images/logo.webp" alt="" width="210" height="46"><span>Scholarships: <em>The Golden Road to Free Money</em></span></div>
-            <div class="bk-flat"><img src="assets/images/logo.webp" alt="" width="210" height="46"><span>Scholarships: <em>The Golden Road to Free Money</em></span></div>
-          </div>
-          <div class="bk-3d" aria-hidden="true">
-            <div class="bk-3d-book">
-              <div class="bk-3d-spine"><span>Scholarships: The Golden Road to Free Money</span></div>
-              <div class="bk-3d-front">
-                <div class="bk-cover">
-                  <div class="bk-cover-top"><img src="assets/images/logo.webp" alt="" width="210" height="46"></div>
-                  <div class="bk-cover-art">
-                    <p class="bk-cover-title"><span>Scholarships:</span> The Golden Road to Free Money</p>
-                    <p class="bk-cover-sub">Financial Emancipation Through Scholarships</p>
-                  </div>
-                  <p class="bk-cover-author">Christopher Phelps, MBA</p>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="bk-hero-visual">
+          <img class="bk-hero-img" src="assets/images/book-hero.webp" width="912" height="730" alt="The book Scholarships: The Golden Road to Free Money standing beside two stacked copies" fetchpriority="high">
         </div>
       </div>
     </section>
@@ -236,48 +217,7 @@
       <div class="container bk-inside-grid">
         <!-- TODO: replace this illustration with a real dark, moody open-book photo (WebP) when one is available -->
         <figure class="bk-inside-media">
-          <svg viewBox="0 0 600 420" role="img" aria-label="An open book resting on a dark table in low light" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <radialGradient id="bkRoom" cx="38%" cy="30%" r="80%">
-                <stop offset="0" stop-color="#3a3631"/><stop offset=".45" stop-color="#1a1816"/><stop offset="1" stop-color="#050505"/>
-              </radialGradient>
-              <linearGradient id="bkTable" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#211d19"/><stop offset="1" stop-color="#0b0a09"/>
-              </linearGradient>
-              <linearGradient id="bkPageL" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#e9e2d3"/><stop offset=".7" stop-color="#b9b1a2"/><stop offset="1" stop-color="#6f685d"/>
-              </linearGradient>
-              <linearGradient id="bkPageR" x1="1" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#8f877a"/><stop offset=".6" stop-color="#bdb5a6"/><stop offset="1" stop-color="#5d574e"/>
-              </linearGradient>
-              <radialGradient id="bkGlow" cx="30%" cy="18%" r="55%">
-                <stop offset="0" stop-color="#fff6e4" stop-opacity=".28"/><stop offset="1" stop-color="#fff6e4" stop-opacity="0"/>
-              </radialGradient>
-              <radialGradient id="bkVignette" cx="50%" cy="50%" r="70%">
-                <stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/>
-              </radialGradient>
-            </defs>
-            <rect width="600" height="420" fill="url(#bkRoom)"/>
-            <path d="M0 250 L600 230 V420 H0Z" fill="url(#bkTable)"/>
-            <ellipse cx="300" cy="350" rx="250" ry="34" fill="#000" opacity=".55"/>
-            <!-- page block -->
-            <path d="M88 136 L66 330 C150 314 246 318 300 344 C354 318 450 314 534 330 L512 136Z" fill="#2c2823"/>
-            <path d="M74 322 C150 306 246 310 300 336 C354 310 450 306 526 322 L534 330 C450 314 354 318 300 344 C246 318 150 314 66 330Z" fill="#a39b8c"/>
-            <!-- pages -->
-            <path d="M300 128 C246 100 160 100 96 120 L74 316 C150 300 246 302 300 328Z" fill="url(#bkPageL)"/>
-            <path d="M300 128 C354 100 440 100 504 120 L526 316 C450 300 354 302 300 328Z" fill="url(#bkPageR)"/>
-            <path d="M300 128 V328" stroke="#4a443b" stroke-width="2"/>
-            <g stroke="#3b352d" stroke-width="1.1" stroke-linecap="round" opacity=".3">
-              <path d="M122 146 C170 134 230 134 280 148"/><path d="M120 162 C170 150 230 150 280 164"/><path d="M118 178 C170 166 230 166 280 180"/>
-              <path d="M116 194 C168 182 230 182 280 196"/><path d="M114 210 C168 198 230 198 280 212"/><path d="M112 226 C166 214 230 214 280 228"/>
-              <path d="M110 242 C166 230 230 230 280 244"/><path d="M108 258 C164 246 230 246 280 260"/><path d="M106 274 C164 262 230 262 280 276"/>
-              <path d="M320 148 C370 134 430 134 478 146"/><path d="M320 164 C370 150 430 150 480 162"/><path d="M320 180 C370 166 430 166 482 178"/>
-              <path d="M320 196 C370 182 432 182 484 194"/><path d="M320 212 C372 198 432 198 486 210"/><path d="M320 228 C372 214 434 214 488 226"/>
-              <path d="M320 244 C372 230 434 230 490 242"/><path d="M320 260 C374 246 436 246 492 258"/>
-            </g>
-            <rect width="600" height="420" fill="url(#bkGlow)"/>
-            <rect width="600" height="420" fill="url(#bkVignette)"/>
-          </svg>
+          <img src="assets/images/book-inside.webp" width="728" height="460" alt="An open book resting on a dark fabric surface in low light" loading="lazy">
         </figure>
         <div class="bk-inside-body">
           <p class="eyebrow eyebrow-sm eyebrow-after">What You'll Learn</p>

@@ -1482,11 +1482,11 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 .bk-hero-text { margin-top: 22px; max-width: 44ch; font-size: 17px; color: rgba(255, 255, 255, .86); }
 .bk-hero .btn-row { margin-top: 32px; }
 
-.bk-hero-visual { position: relative; height: 440px; }
-.bk-hero-visual::after {
-  content: ""; position: absolute; left: 6%; right: 2%; bottom: 6px; height: 40px; z-index: 0;
-  background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, .95), transparent 70%);
-  filter: blur(6px);
+.bk-hero-visual { position: relative; }
+.bk-hero-img {
+  display: block; width: 100%; height: auto;
+  -webkit-mask-image: radial-gradient(75% 80% at 50% 48%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(75% 80% at 50% 48%, #000 62%, transparent 100%);
 }
 
 /* Standing book */
@@ -1587,7 +1587,7 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 .bk-inside { background: #fff; padding: 104px 0 56px; scroll-margin-top: 88px; }
 .bk-inside-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
 .bk-inside-media { margin: 0; border-radius: 4px; overflow: hidden; background: #050505; box-shadow: 0 30px 50px -30px rgba(16, 18, 22, .7); }
-.bk-inside-media svg { width: 100%; height: auto; aspect-ratio: 600 / 420; }
+.bk-inside-media img { display: block; width: 100%; height: auto; }
 .bk-inside-body .eyebrow { margin-bottom: 10px; }
 .learn-list { margin-top: 26px; display: grid; gap: 18px; }
 .learn-list li { display: grid; grid-template-columns: 24px 1fr; gap: 14px; }
@@ -1683,7 +1683,7 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 @media (max-width: 1024px) {
   .bk-hero { padding: 64px 0 72px; }
   .bk-hero-grid { grid-template-columns: 1fr; gap: 24px; }
-  .bk-hero-visual { max-width: 600px; width: 100%; margin-inline: auto; height: 420px; }
+  .bk-hero-visual { max-width: 600px; width: 100%; margin-inline: auto; }
   .bk-about-grid { grid-template-columns: 1fr; gap: 44px; }
   .bk-about-intro { padding-right: 0; padding-bottom: 44px; border-right: 0; border-bottom: 1px solid var(--line); }
   .bk-inside-grid { grid-template-columns: 1fr; gap: 40px; }
@@ -1707,7 +1707,6 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 @media (max-width: 720px) {
   .bk-hero { padding: 48px 0 56px; }
   .bk-hero .btn-row .btn { flex: 1 1 100%; }
-  .bk-hero-visual { height: 330px; }
   .bk-3d { left: 2%; bottom: 16px; }
   .bk-3d-book { width: 176px; --t: 26px; }
   .bk-3d-spine span { font-size: 7px; }

@@ -320,6 +320,15 @@
         ],
         "createdAt": "2026-12-08T15:16:21.457Z",
         "reason": "Claude: flagged line is the shared footer brand block (same markup on every page); it has no border or background of its own"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "404.html"
+        ],
+        "createdAt": "2026-12-08T15:18:06.082Z",
+        "reason": "Claude: false positive; stylesheet path is /Web-Financipation/ (GitHub Pages) so the local scan sees unstyled HTML; real sizes are 160px code / 60px h1 / 18px body"
       }
     ]
   }

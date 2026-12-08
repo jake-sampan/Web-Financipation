@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign In | Financipation</title>
+  <meta name="description" content="Sign in to your Financipation account to access financial resources, book consultations, and stay connected.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/webp" href="assets/images/logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261208am">
+  <link rel="stylesheet" href="css/auth.css?v=20261209d">
+</head>
+<body class="page-auth">
+
+  <!-- SVG icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-play-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V13M10 20V9M15 20V5M20 20v-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></g></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6M9 9h2"/></g></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="7.5" r="3"/><circle cx="5" cy="10" r="2.3"/><circle cx="19" cy="10" r="2.3"/><path d="M6.5 19a5.5 5.5 0 0 1 11 0M1.5 19a3.6 3.6 0 0 1 5-3.3M22.5 19a3.6 3.6 0 0 0-5-3.3"/></g></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 6.5C10 5 6.5 4.5 3 5v13c3.5-.5 7 0 9 1.5 2-1.5 5.5-2 9-1.5V5c-3.5-.5-7 0-9 1.5z"/><path d="M12 6.5v13M5.5 9h3.5M5.5 12h3.5M15 9h3.5M15 12h3.5"/></g></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2 9l10 5 10-5z"/><path d="M6 11v5c2 2 10 2 12 0v-5M22 9v6"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="currentColor"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3z" fill="currentColor"/></symbol>
+    <symbol id="i-spotify" viewBox="0 0 24 24"><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm4.8 15.2a.65.65 0 0 1-.9.2c-2.5-1.5-5.6-1.9-9.3-1a.65.65 0 1 1-.3-1.3c4-.9 7.5-.5 10.3 1.2.3.2.4.6.2.9zm1.3-2.9a.82.82 0 0 1-1.1.3c-2.8-1.7-7.2-2.2-10.5-1.2a.82.82 0 1 1-.5-1.6c3.8-1.1 8.6-.6 11.8 1.4.4.2.5.7.3 1.1zm.1-3c-3.4-2-9-2.2-12.2-1.2a1 1 0 1 1-.6-1.9c3.7-1.1 9.9-.9 13.8 1.4a1 1 0 0 1-1 1.7z" fill="currentColor"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10.3 3.5 10.3 6v2H8v3h2.3v11H14V11h2.6l.4-3z" fill="currentColor"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2 3.77-2 4 0 4.78 2.6 4.78 6V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z" fill="currentColor"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21.5 2.5 10.5 13.5M21.5 2.5l-7 19-4-8-8-4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></g><g fill="currentColor"><circle cx="8" cy="14" r="1.1"/><circle cx="12" cy="14" r="1.1"/><circle cx="16" cy="14" r="1.1"/><circle cx="8" cy="17.5" r="1.1"/><circle cx="12" cy="17.5" r="1.1"/></g></symbol>
+    <symbol id="i-tax" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.5 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14.5 2.5V8H20"/></g><text x="12" y="16.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="5.6" font-weight="700" fill="currentColor">TAX</text></symbol>
+    <symbol id="i-book-solid" viewBox="0 0 24 24"><path d="M2 5.2c3.6-.7 7-.2 9.2 1.6V20c-2.3-1.6-5.6-2-9.2-1.4zM22 5.2c-3.6-.7-7-.2-9.2 1.6V20c2.3-1.6 5.6-2 9.2-1.4z" fill="currentColor"/></symbol>
+    <symbol id="i-growth" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3" y="15" width="3.2" height="6" rx=".6"/><rect x="8.2" y="12" width="3.2" height="9" rx=".6"/><rect x="13.4" y="9" width="3.2" height="12" rx=".6"/><rect x="18.6" y="6" width="3.2" height="15" rx=".6"/></g><path d="M3 10.5 9 6l4 2.5L20.5 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.5 3h4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></g></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/><path d="M12 7v3M10.5 10h3"/></g></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4M12 3v2"/></g></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></g></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 5.7A10.6 10.6 0 0 1 12 5.5c6.4 0 10 6.5 10 6.5a17.6 17.6 0 0 1-2.9 3.7M6.4 6.9A17 17 0 0 0 2 12s3.6 6.5 10 6.5a9.9 9.9 0 0 0 5-1.3M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/></g></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== HEADER ========== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Financipation home">
+        <img src="assets/images/logo.webp" alt="Financipation — Financial Emancipation Through Knowledge" width="210" height="46">
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li class="has-dropdown">
+            <button class="dropdown-toggle" aria-expanded="false">Services <svg class="ico-chev"><use href="#i-chevron"/></svg></button>
+            <div class="dropdown mega">
+              <ul class="mega-list">
+                <li><a class="mega-item" href="financial-consulting.html"><span class="mega-icon"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><span class="mega-text"><strong>Financial Consulting</strong><span>Personal strategies to manage, grow, and protect your wealth.</span></span></a></li>
+                <li><a class="mega-item" href="bookkeeping.html"><span class="mega-icon"><svg aria-hidden="true"><use href="#i-layers"/></svg></span><span class="mega-text"><strong>Bookkeeping</strong><span>Organized, accurate records for individuals and businesses.</span></span></a></li>
+                <li><a class="mega-item" href="tax-preparation.html"><span class="mega-icon"><svg aria-hidden="true"><use href="#i-tax"/></svg></span><span class="mega-text"><strong>Tax Preparation</strong><span>Stress-free, compliant filing that keeps more of what you earn.</span></span></a></li>
+              </ul>
+              <a class="mega-feature" href="contact.html#book">
+                <span class="mega-feature-kicker">Not sure where to start?</span>
+                <strong class="mega-feature-title">Book a one-on-one session</strong>
+                <span class="mega-feature-text">Get clear next steps for your money in a single conversation.</span>
+                <span class="mega-feature-cta">Book a Session <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              </a>
+            </div>
+          </li>
+          <li class="has-dropdown has-link">
+            <a href="insights.html" class="nav-parent">Insights</a>
+            <button class="dropdown-toggle" aria-expanded="false" aria-label="Show Insights menu"><svg class="ico-chev"><use href="#i-chevron"/></svg></button>
+            <div class="dropdown mega mega-end">
+              <ul class="mega-list">
+                <li><a class="mega-item" href="insights.html#podcast"><span class="mega-icon"><svg aria-hidden="true"><use href="#i-play-circle"/></svg></span><span class="mega-text"><strong>Featured Episode</strong><span>Start with our latest conversation on building real wealth.</span></span></a></li>
+                <li><a class="mega-item" href="insights.html#episodes"><span class="mega-icon"><svg aria-hidden="true"><use href="#i-youtube"/></svg></span><span class="mega-text"><strong>All Episodes</strong><span>Browse every podcast episode in one place.</span></span></a></li>
+                <li><a class="mega-item" href="insights.html#topics"><span class="mega-icon"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="mega-text"><strong>Topics</strong><span>Find episodes on taxes, saving, investing, and business.</span></span></a></li>
+                <li><a class="mega-item" href="articles.html"><span class="mega-icon"><svg aria-hidden="true"><use href="#i-doc"/></svg></span><span class="mega-text"><strong>Articles</strong><span>Practical reads on wealth, taxes, mindset, and business.</span></span></a></li>
+                <li><a class="mega-item" href="book.html"><span class="mega-icon"><svg aria-hidden="true"><use href="#i-book-solid"/></svg></span><span class="mega-text"><strong>The Book</strong><span>Scholarships: The Golden Road to Free Money.</span></span></a></li>
+              </ul>
+              <a class="mega-feature" href="insights.html#newsletter">
+                <span class="mega-feature-kicker">Never miss an episode</span>
+                <strong class="mega-feature-title">Get podcast updates in your inbox</strong>
+                <span class="mega-feature-text">New episodes and practical money tips, sent straight to you.</span>
+                <span class="mega-feature-cta">Subscribe <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              </a>
+            </div>
+          </li>
+          <li><a href="scholarship.html">Scholarship</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="signin.html" class="btn btn-outline-light btn-sm" aria-current="page">Sign In</a>
+          <a href="subscribe.html" class="btn btn-red btn-sm">Subscribe</a>
+        </div>
+        <div class="nav-meta">
+          <a href="mailto:hello@financipation.com">hello@financipation.com</a>
+          <ul class="socials" aria-label="Social media">
+            <li><a href="#" aria-label="YouTube"><svg><use href="#i-youtube"/></svg></a></li>
+            <li><a href="#" aria-label="Spotify"><svg><use href="#i-spotify"/></svg></a></li>
+            <li><a href="#" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a></li>
+            <li><a href="#" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="auth" aria-labelledby="auth-title">
+
+      <div class="auth-visual">
+        <div class="auth-visual-copy">
+          <p class="auth-kicker">Your Financial Journey</p>
+          <p class="auth-visual-title">Welcome back. <em>Keep building.</em></p>
+          <p class="auth-visual-text">Sign in to access your financial resources, manage consultations, and stay connected.</p>
+        </div>
+      </div>
+
+      <div class="auth-panel">
+        <div class="auth-card">
+          <div class="auth-head">
+            <h1 class="auth-title" id="auth-title">Sign in to your account.</h1>
+            <p class="auth-lead">Continue your journey with Financipation.</p>
+          </div>
+
+          <form class="auth-form" id="signin-form" novalidate>
+            <div class="auth-field">
+              <label for="si-email">Email address</label>
+              <div class="auth-control">
+                <svg aria-hidden="true"><use href="#i-mail"/></svg>
+                <input id="si-email" name="email" type="email" autocomplete="email" placeholder="Enter your email address" required aria-describedby="si-email-error">
+              </div>
+              <p class="field-error" id="si-email-error"></p>
+            </div>
+
+            <div class="auth-field">
+              <label for="si-password">Password</label>
+              <div class="auth-control">
+                <svg aria-hidden="true"><use href="#i-lock"/></svg>
+                <input id="si-password" name="password" type="password" data-password autocomplete="current-password" placeholder="Enter your password" required aria-describedby="si-password-error">
+                <button type="button" class="auth-eye" aria-controls="si-password" aria-pressed="false" aria-label="Show password">
+                  <svg class="i-on" aria-hidden="true"><use href="#i-eye"/></svg>
+                  <svg class="i-off" aria-hidden="true"><use href="#i-eye-off"/></svg>
+                </button>
+              </div>
+              <p class="field-error" id="si-password-error"></p>
+            </div>
+
+            <div class="auth-row">
+              <label class="auth-check"><input type="checkbox" name="remember"> Remember me</label>
+              <a class="auth-link" href="contact.html">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-red btn-block auth-submit">Sign In <svg class="ico"><use href="#i-arrow"/></svg></button>
+            <div class="form-status" role="status" aria-live="polite"></div>
+            <p class="auth-switch">New to Financipation?<a class="auth-link" href="subscribe.html">Subscribe for free</a></p>
+          </form>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/images/logo.webp" alt="Financipation" width="210" height="46" loading="lazy">
+        <p>Empowering individuals, families, and entrepreneurs with practical financial education, expert guidance, and real-world strategies to build a more secure and independent future.</p>
+        <ul class="socials" aria-label="Social media">
+          <li><a href="#" aria-label="YouTube"><svg><use href="#i-youtube"/></svg></a></li>
+          <li><a href="#" aria-label="Spotify"><svg><use href="#i-spotify"/></svg></a></li>
+          <li><a href="#" aria-label="Facebook"><svg><use href="#i-facebook"/></svg></a></li>
+          <li><a href="#" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a></li>
+          <li><a href="#" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="insights.html">Insights</a></li>
+          <li><a href="scholarship.html">Scholarship</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Our services">
+        <h3>Our Services</h3>
+        <ul>
+          <li><a href="financial-consulting.html">Financial Consulting</a></li>
+          <li><a href="bookkeeping.html">Bookkeeping</a></li>
+          <li><a href="tax-preparation.html">Tax Preparation</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Resources">
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="articles.html">Articles</a></li>
+          <li><a href="insights.html">Podcast</a></li>
+          <li><a href="insights.html#topics">Guides</a></li>
+          <li><a href="book.html">Book</a></li>
+          <li><a href="insights.html#episodes">Video</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col footer-contact">
+        <h3>Get in Touch</h3>
+        <ul>
+          <li><svg><use href="#i-pin"/></svg> Philippines</li>
+          <li><svg><use href="#i-mail"/></svg> <a href="mailto:hello@financipation.com">hello@financipation.com</a></li>
+          <li><svg><use href="#i-phone"/></svg> <a href="tel:+639171234567">+63 917 123 4567</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2025</span> Financipation. All Rights Reserved.</p>
+      <ul>
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=20261209a" defer></script>
+</body>
+</html>

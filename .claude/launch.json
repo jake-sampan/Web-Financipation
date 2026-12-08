@@ -21,6 +21,17 @@
       ],
       "port": 5514,
       "autoPort": false
+    },
+    {
+      "name": "site-5520",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5520"
+      ],
+      "port": 5520,
+      "autoPort": false
     }
   ]
 }

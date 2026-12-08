@@ -1183,20 +1183,6 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 .topics { background: #fff; padding: 80px 0 88px; }
 .topics-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
 .topic-grid { margin-top: 32px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-.topic {
-  position: relative; display: flex; flex-direction: column; justify-content: space-between;
-  min-height: 150px; padding: 18px 18px 16px; overflow: hidden; border-radius: 8px;
-  background: #11141a; color: #fff;
-  transition: translate .3s var(--ease), box-shadow .3s var(--ease);
-}
-.topic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
-.topic::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(10, 12, 16, .55) 0%, rgba(10, 12, 16, .85) 100%); transition: background-color .3s var(--ease); }
-.topic::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; z-index: 2; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
-.topic:hover { translate: 0 -6px; box-shadow: 0 22px 36px -24px rgba(16, 18, 22, .8); }
-.topic:hover img { transform: scale(1.06); }
-.topic:hover::after { transform: scaleX(1); }
-.topic-icon { position: relative; z-index: 2; width: 34px; height: 34px; }
-.topic span { position: relative; z-index: 2; font-family: var(--serif); font-weight: 700; font-size: 17px; line-height: 1.2; }
 
 /* ---------- Podcast newsletter ---------- */
 .pod-news {
@@ -1258,7 +1244,6 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
   .topics { padding: 64px 0; }
   .topic-grid { grid-template-columns: repeat(2, 1fr); }
   .topic-grid li:last-child { grid-column: 1 / -1; }
-  .topic { min-height: 120px; }
   .pod-news { padding: 72px 0; }
   .pod-news-form .btn { flex: 1 1 100%; }
   .pod-services { padding: 64px 0 130px; }
@@ -1827,6 +1812,12 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 }
 .tax-step h3 { margin-top: 20px; font-family: var(--serif); font-size: 20px; line-height: 1.2; color: var(--black); }
 .tax-step p { margin-top: 8px; font-size: 14.5px; line-height: 1.55; color: var(--muted); max-width: 24ch; margin-inline: auto; }
+.tax-step { transition: translate .3s var(--ease); }
+.tax-step-num { transition: box-shadow .3s var(--ease), scale .3s var(--ease); }
+.tax-step h3 { transition: color .2s var(--ease); }
+.tax-step:hover { translate: 0 -6px; }
+.tax-step:hover .tax-step-num { scale: 1.08; box-shadow: 0 0 0 10px rgba(227, 18, 28, .16), 0 14px 24px -14px rgba(16, 18, 22, .45); }
+.tax-step:hover h3 { color: var(--red); }
 
 /* ---------- Shared split layout (who we help, related, FAQ) ---------- */
 .tax-split { display: grid; grid-template-columns: 1fr 2fr; gap: 56px; align-items: start; }
@@ -1911,14 +1902,12 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
   position: relative; overflow: hidden; color: #fff; background: var(--black);
   min-height: 520px; display: flex; align-items: center; padding: 96px 0;
 }
-/* TODO: replace with the real pen/calculator/tax-forms photo (assets/images/tax-preparation-cta.webp) */
+/* pen, calculator and tax forms photo; its own left edge already fades to black */
 .tax-cta-media {
-  position: absolute; top: 0; right: 0; bottom: 0; width: 58%;
-  background:
-    radial-gradient(60% 70% at 70% 55%, rgba(227, 18, 28, .35), rgba(227, 18, 28, 0) 70%),
-    #0b0d12 url("../assets/images/dark-wave-bg.webp") 70% bottom / cover no-repeat;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 45%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 45%);
+  position: absolute; top: 0; right: 0; bottom: 0; width: 74%;
+  background: #0d0d0d url("../assets/images/tax-preparation-cta.webp") right center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 22%);
 }
 .tax-cta-inner { position: relative; z-index: 1; }
 .tax-cta-title { font-family: var(--serif); font-weight: 700; font-size: clamp(34px, 4.4vw, 58px); line-height: 1.06; }
@@ -1932,7 +1921,13 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
   .tax-step:nth-child(2)::after { display: none; }
   .tax-split { grid-template-columns: 1fr; gap: 32px; }
   .tax-who-grid { grid-template-columns: repeat(3, 1fr); }
-  .tax-cta-media { width: 75%; opacity: .8; }
+  .tax-cta { flex-direction: column; align-items: stretch; padding: 0 0 80px; min-height: 0; }
+  .tax-cta-media {
+    position: relative; width: 100%; height: 340px; background-position: 72% center;
+    -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent);
+    mask-image: linear-gradient(180deg, #000 60%, transparent);
+  }
+  .tax-cta-inner { margin-top: -24px; }
 }
 @media (max-width: 720px) {
   .tax-hero { min-height: 0; }
@@ -1961,7 +1956,7 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
   .faq-a { padding: 0 16px 18px; }
   .tax-cta { flex-direction: column; align-items: stretch; padding: 0 0 72px; min-height: 0; }
   .tax-cta-media {
-    position: relative; width: 100%; height: 220px; opacity: 1;
+    position: relative; width: 100%; height: 240px; opacity: 1; background-position: 72% center;
     -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent);
     mask-image: linear-gradient(180deg, #000 55%, transparent);
   }

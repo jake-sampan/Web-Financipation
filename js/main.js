@@ -446,7 +446,7 @@
     '.services-content, .services-media, .insights-intro, .episode, .scholarship-inner, .newsletter-panel, .stat, .cta-inner, ' +
     '.founder-card, .founder-content, .mission-inner, .section-head, .support-card, .approach-intro, .step, .testimonials-grid, .legacy-inner, ' +
     '.form-card, .contact-side, .service-card, .statement-inner, ' +
-    '.featured-card, .episodes-head, .ep-card, .topic, .playlist, .pod-news-inner, .pod-services-intro, .mini-service, ' +
+    '.featured-card, .episodes-head, .ep-card, .playlist, .pod-news-inner, .pod-services-intro, .mini-service, ' +
     '.art-lead, .art-side, .art-card, .art-news-inner, ' +
     '.bk-hero-copy, .bk-about-intro, .glance, .bk-benefits-title, .benefit, .bk-inside-media, .bk-inside-body, .bk-chapters-head, .timeline, .bk-author-media, .bk-author-body, .reader, .bk-cta-band, ' +
     '.tax-card, .tax-step, .tax-split-intro, .tax-who-card, .tax-related-card, .faq, .tax-cta-inner, ' +

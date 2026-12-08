@@ -338,6 +338,15 @@
         ],
         "createdAt": "2026-12-08T15:22:53.385Z",
         "reason": "Claude: flagged .playlist-thumb is an image frame the thumbnail fills edge to edge (dark bg is only a load placeholder); .footer-brand is the shared footer, same false positive as 404.html"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "tax-preparation.html"
+        ],
+        "createdAt": "2026-12-08T15:25:58.820Z",
+        "reason": "Claude: .tax-cta photo is meant to sit flush with the section top on tablet/mobile (stacked media layout); .footer-brand is the shared footer, same false positive as 404.html and insights.html"
       }
     ]
   }

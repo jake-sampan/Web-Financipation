@@ -336,17 +336,17 @@
   }
 
   // ---------- Episode playback (inline YouTube player) ----------
-  if (epGrid) {
-    epGrid.addEventListener('click', function (e) {
+  if (document.querySelector('[data-ep-play]')) {
+    document.addEventListener('click', function (e) {
       var trigger = e.target.closest('[data-ep-play]');
       if (!trigger || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
       var card = trigger.closest('[data-video]');
-      var media = card && card.querySelector('.ep-media');
+      var media = card && card.querySelector('.ep-media, .featured-media');
       if (!media) return;
       e.preventDefault();
       var title = card.querySelector('h3');
       var player = document.createElement('div');
-      player.className = 'ep-media ep-player';
+      player.className = media.classList.contains('featured-media') ? 'featured-media ep-player' : 'ep-media ep-player';
       var frame = document.createElement('iframe');
       frame.src = 'https://www.youtube-nocookie.com/embed/' + card.dataset.video + '?autoplay=1&rel=0';
       frame.title = title ? title.textContent.trim() : 'Podcast episode';

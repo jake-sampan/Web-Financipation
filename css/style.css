@@ -2719,3 +2719,45 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
   .nf-links { margin-top: 44px; }
   .nf-links ul { grid-template-columns: 1fr; }
 }
+
+/* ---------- Podcast topics as YouTube playlists (Insights) ---------- */
+.playlist-grid { grid-template-columns: repeat(4, 1fr); gap: 36px 20px; }
+.playlist-grid li:last-child { grid-column: auto; }
+.playlist { display: flex; flex-direction: column; color: var(--text); }
+.playlist-thumb {
+  position: relative; display: block; margin-top: 8px; aspect-ratio: 16 / 9;
+  border-radius: 12px; background: #11141a;
+  transition: translate .3s var(--ease), box-shadow .3s var(--ease);
+}
+/* the stacked cards behind the thumbnail */
+.playlist-thumb::before, .playlist-thumb::after {
+  content: ""; position: absolute; left: 12px; right: 12px; top: -4px; height: 4px;
+  border-radius: 8px 8px 0 0; background: #b9bec8;
+}
+.playlist-thumb::after { left: 22px; right: 22px; top: -8px; background: #dadde3; }
+.playlist-thumb img {
+  position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; border-radius: inherit;
+}
+.playlist-count {
+  position: absolute; z-index: 2; right: 8px; bottom: 8px;
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 6px;
+  background: rgba(0, 0, 0, .72); color: #fff; font-size: 12.5px; font-weight: 600; line-height: 1.2;
+}
+.playlist-count svg { width: 15px; height: 15px; }
+.playlist-title { margin-top: 12px; font-size: 16px; font-weight: 700; line-height: 1.35; transition: color .2s var(--ease); }
+.playlist-meta, .playlist-more { font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.playlist-meta { margin-top: 2px; }
+.playlist-more { margin-top: 2px; font-weight: 600; transition: color .2s var(--ease); }
+.playlist:hover .playlist-thumb { translate: 0 -6px; box-shadow: 0 22px 36px -24px rgba(16, 18, 22, .8); }
+.playlist:hover .playlist-title, .playlist:hover .playlist-more { color: var(--red); }
+.playlist:focus-visible { outline: none; }
+.playlist:focus-visible .playlist-thumb { outline: 2px solid var(--red); outline-offset: 3px; }
+
+@media (max-width: 1024px) {
+  .playlist-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 720px) {
+  .playlist-grid { grid-template-columns: repeat(2, 1fr); gap: 28px 14px; }
+  .playlist-title { font-size: 15px; }
+  .playlist-count { font-size: 11.5px; padding: 3px 6px; }
+}

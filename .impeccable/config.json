@@ -230,6 +230,42 @@
         ],
         "createdAt": "2026-12-08T02:00:54.064Z",
         "reason": "user confirmed: chose 'Scholarship, this layout' — element is in the supplied mockup (red divider between card icon and title)"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "financial-consulting.html"
+        ],
+        "createdAt": "2026-12-08T02:22:49.228Z",
+        "reason": "Claude triage: the red 'Financial Consulting' eyebrow is drawn in the user's supplied mockup"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "financial-consulting.html"
+        ],
+        "createdAt": "2026-12-08T02:22:49.370Z",
+        "reason": "Claude triage: the 'What We Handle' kicker is drawn in the user's supplied mockup and matches the Bookkeeping page"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "financial-consulting.html"
+        ],
+        "createdAt": "2026-12-08T02:22:49.528Z",
+        "reason": "Claude triage: h1 is roman Playfair; only the red full stop is italic, the site-wide page-hero convention"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "financial-consulting.html"
+        ],
+        "createdAt": "2026-12-08T02:22:49.669Z",
+        "reason": "Claude triage: fc-benefit has no left border; the flagged edge is the open start of the strip (dividers sit between items), and footer-brand is the shared site footer"
       }
     ]
   }

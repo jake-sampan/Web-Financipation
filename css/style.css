@@ -1565,10 +1565,7 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 /* ---------- Key benefits ---------- */
 .bk-benefits {
   position: relative; overflow: hidden; color: #fff;
-  background:
-    radial-gradient(45% 75% at 100% 70%, rgba(200, 14, 24, .75) 0%, rgba(140, 8, 16, .35) 45%, transparent 75%),
-    radial-gradient(30% 50% at 90% 100%, rgba(227, 18, 28, .5), transparent 70%),
-    #07080b url("../assets/images/book-benefits-bg.webp") center bottom / cover no-repeat;
+  background: #0b0b0c url("../assets/images/book-benefits-wave.webp") center / cover no-repeat;
   padding: 88px 0 104px;
 }
 .bk-benefits-eyebrow { font-size: 12px; }

@@ -1,15 +1,31 @@
 /* ==========================================================================
    Scholarship page (scholarship.html)
-   Kept in its own file while css/style.css is being edited elsewhere;
-   safe to merge into style.css later (all selectors are prefixed .sch-).
+   Page-only styles; every selector is prefixed .sch- (or scoped under one),
+   so this file can be merged into style.css later without collisions.
    ========================================================================== */
+
+/* ---------- Shared bits ---------- */
+.sch-underline::after {
+  content: ""; display: block; width: 48px; height: 3px; margin-top: 14px;
+  border-radius: 2px; background: var(--red);
+}
+.sch-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px;
+  margin-bottom: 36px;
+}
+.sch-head-lead { max-width: 52ch; font-size: 15px; color: var(--muted); text-align: right; }
+
+.sch-steps, .sch-apply-grid { list-style: none; margin: 0; padding: 0; }
+
+.sch-tile-red { background: linear-gradient(135deg, #c40f18 0%, #8e0910 55%, #5a050a 100%); }
+.sch-tile-dark { background: linear-gradient(135deg, #2a2d33 0%, #15171b 55%, #0a0b0d 100%); }
 
 /* ---------- Hero ---------- */
 .sch-hero {
   position: relative; overflow: hidden;
+  display: flex; align-items: center;
+  min-height: 600px; padding: 96px 0;
   background: #050506; color: #fff;
-  padding: 96px 0 200px;
-  min-height: 640px;
 }
 .sch-hero-media {
   position: absolute; inset: 0;
@@ -17,134 +33,175 @@
 }
 .sch-hero-media::before {
   content: ""; position: absolute; inset: 0;
-  background:
-    linear-gradient(90deg, rgba(5, 5, 6, .92) 0%, rgba(5, 5, 6, .7) 38%, rgba(5, 5, 6, 0) 62%),
-    linear-gradient(180deg, rgba(5, 5, 6, 0) 60%, #050506 100%);
+  background: linear-gradient(90deg, rgba(5, 5, 6, .9) 0%, rgba(5, 5, 6, .6) 36%, rgba(5, 5, 6, 0) 60%);
 }
 .sch-hero-inner { position: relative; z-index: 1; }
+.sch-title {
+  max-width: 13ch;
+  font-family: var(--serif); font-weight: 700;
+  font-size: clamp(40px, 5.2vw, 68px); line-height: 1.04; letter-spacing: -.01em;
+}
+.sch-title em { display: block; font-style: normal; color: var(--red); }
+.sch-lead { margin-top: 22px; max-width: 46ch; font-size: clamp(16px, 1.35vw, 18px); line-height: 1.55; color: rgba(255, 255, 255, .88); }
+.sch-hero .btn-row { margin-top: 32px; }
 
-.sch-eyebrow {
-  display: flex; align-items: center; gap: 18px;
-  font-size: 15px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+/* ---------- Why it matters ---------- */
+.sch-why { padding: 96px 0; background: #fff; }
+.sch-why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 36px; }
+.sch-why-card {
+  padding: 28px 24px;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 14px 32px rgba(16, 18, 22, .08);
+  transition: translate .3s var(--ease), box-shadow .3s var(--ease);
+}
+.sch-why-card:hover { translate: 0 -6px; box-shadow: 0 22px 44px rgba(16, 18, 22, .14); }
+.sch-why-icon { width: 34px; height: 34px; color: var(--red); }
+.sch-why-card h3 { margin-top: 16px; font-family: var(--serif); font-weight: 700; font-size: 19px; line-height: 1.25; color: var(--black); }
+.sch-why-card p { margin-top: 8px; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+
+/* ---------- Eligibility & application ---------- */
+.sch-process {
+  padding: 96px 0;
+  background: #0b0c0f url("../assets/images/dark-wave-bg.webp") center bottom / cover no-repeat;
   color: #fff;
 }
-.sch-eyebrow::after { content: ""; width: 136px; height: 3px; border-radius: 2px; background: var(--red); flex: none; }
-
-.sch-title {
-  margin-top: 18px;
-  font-family: var(--serif); font-weight: 800;
-  font-size: clamp(56px, 7.4vw, 104px); line-height: 1; letter-spacing: -.02em;
-}
-.sch-lead { margin-top: 22px; max-width: 48ch; font-size: clamp(17px, 1.45vw, 20px); line-height: 1.5; color: rgba(255, 255, 255, .88); }
-
-.sch-fields { display: flex; margin-top: 40px; }
-.sch-fields li {
-  display: grid; justify-items: center; align-content: start; gap: 12px;
-  min-width: 150px; padding: 4px 32px;
-  font-family: var(--serif); font-weight: 700; font-size: 22px; line-height: 1.1; text-align: center;
-}
-.sch-fields li:first-child { padding-left: 0; }
-.sch-fields li + li { border-left: 2px solid rgba(255, 255, 255, .6); }
-.sch-fields svg { width: 50px; height: 50px; color: var(--red); }
-
-/* ---------- Updates card ---------- */
-.sch-signup {
+.sch-process .section-title { color: #fff; }
+.sch-process .sch-head-lead { color: rgba(255, 255, 255, .78); }
+.sch-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; counter-reset: none; }
+.sch-step {
   position: relative;
-  background: #050506 url("../assets/images/dark-wave-bg.webp") center bottom / cover no-repeat;
-  padding: 0 0 96px;
+  display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 10px; align-items: start;
+  padding: 18px 18px 20px;
+  background: #fff; color: var(--text); border-radius: 10px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
 }
-.sch-card {
-  position: relative; z-index: 2;
-  margin-top: -150px;
-  display: grid; grid-template-columns: 1.05fr 1fr 1.05fr; gap: 44px; align-items: center;
-  padding: 44px 40px;
-  background: #fff; color: var(--text);
-  border-radius: 24px;
-  box-shadow: 0 30px 70px rgba(0, 0, 0, .45);
+.sch-step-num {
+  grid-column: 1; display: grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--red); color: #fff; font-size: 14px; font-weight: 700;
+}
+.sch-step-icon { grid-column: 1; grid-row: 2; width: 28px; height: 28px; color: var(--ink); }
+.sch-step > div { grid-column: 2; grid-row: 1 / span 2; }
+.sch-step h3 { font-family: var(--serif); font-weight: 700; font-size: 17px; line-height: 1.6; color: var(--black); }
+.sch-step p { margin-top: 6px; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+.sch-step + .sch-step::before {
+  content: ""; position: absolute; left: -29px; top: 50%;
+  width: 18px; height: 18px; translate: 0 -50%;
+  background: currentColor;
+  color: rgba(255, 255, 255, .85);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-.sch-card-head { display: flex; align-items: center; gap: 22px; }
-.sch-card-icon {
-  flex: none; display: grid; place-items: center;
-  width: 88px; height: 82px; border-radius: 14px;
-  background: var(--red-dark); color: #fff;
+/* ---------- Who we support ---------- */
+.sch-support { padding: 96px 0 40px; background: #fff; }
+.sch-field-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.sch-tile {
+  padding: 26px 22px 28px; border-radius: 10px; color: #fff;
+  box-shadow: 0 16px 34px rgba(16, 18, 22, .18);
+  transition: translate .3s var(--ease), box-shadow .3s var(--ease);
 }
-.sch-card-icon svg { width: 50px; height: 50px; }
-.sch-card-title {
-  padding-left: 22px; border-left: 3px solid var(--red);
-  font-family: var(--serif); font-weight: 700;
-  font-size: clamp(28px, 2.6vw, 38px); line-height: 1.12; color: var(--black);
-}
-.sch-card-text { margin-top: 24px; font-size: 17px; line-height: 1.55; color: var(--text); max-width: 40ch; }
+.sch-tile:hover { translate: 0 -6px; box-shadow: 0 24px 44px rgba(16, 18, 22, .26); }
+.sch-tile-icon { width: 34px; height: 34px; color: #fff; }
+.sch-tile h3 { margin-top: 14px; font-family: var(--serif); font-weight: 700; font-size: 21px; line-height: 1.2; }
+.sch-tile p { margin-top: 8px; font-size: 14px; line-height: 1.55; color: rgba(255, 255, 255, .86); }
 
-.sch-form { display: grid; gap: 14px; }
-.sch-field { position: relative; }
-.sch-field-icon {
-  position: absolute; left: 18px; top: 26px; translate: 0 -50%;
-  width: 22px; height: 22px; color: #3a3d44; pointer-events: none;
+/* ---------- Submit your application ---------- */
+.sch-apply { padding: 72px 0 40px; background: #fff; scroll-margin-top: 88px; }
+.sch-apply-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.sch-apply-card {
+  display: flex; align-items: center; gap: 20px;
+  padding: 26px 24px; border-radius: 10px; color: #fff;
+  box-shadow: 0 16px 34px rgba(16, 18, 22, .18);
 }
-.sch-field input {
-  width: 100%; height: 52px; padding: 0 16px 0 54px;
-  border: 1.5px solid #d4d7de; border-radius: 10px; background: #fff;
-  font-size: 16px; color: var(--text);
-  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+.sch-apply-icon {
+  flex: none; width: 46px; height: 46px; padding-right: 20px; box-sizing: content-box;
+  border-right: 1.5px solid rgba(255, 255, 255, .45);
 }
-.sch-field input::placeholder { color: #50545c; }
-.sch-field input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(227, 18, 28, .18); }
-.sch-field input[aria-invalid="true"] { border-color: #c4111a; }
-.sch-error { margin-top: 6px; font-size: 13px; color: #c4111a; }
-.sch-error:empty { display: none; }
+.sch-apply-card h3 { font-size: 16px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.sch-apply-card p { margin-top: 6px; font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, .86); }
 
-.sch-submit {
-  min-height: 54px; border-radius: 10px;
-  background: var(--red-dark); color: #fff; font-size: 18px;
+/* ---------- FAQ (restyles the shared .faq accordion for a light background) ---------- */
+.sch-faq { padding: 72px 0 56px; background: #fff; }
+.sch-faq-grid { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 48px; align-items: start; }
+.sch-faq .faq { gap: 10px; }
+.sch-faq .faq-item {
+  border: 0; border-radius: 8px; overflow: hidden;
+  background: linear-gradient(90deg, #b30d16 0%, #8e0910 60%, #6a060c 100%);
 }
-.sch-submit:hover { background: #8f0b11; translate: 0 -3px; }
-.sch-privacy { font-size: 13px; text-align: center; color: var(--text); }
-.sch-status { font-size: 14px; text-align: center; }
-.sch-status:empty { display: none; }
-.sch-status.is-success { padding: 12px 14px; border-radius: 8px; background: #eaf7ee; color: #1d6b37; }
+.sch-faq .faq-item:nth-child(even) { background: linear-gradient(90deg, #24272c 0%, #121417 100%); }
+.sch-faq .faq-item:hover { filter: brightness(1.08); }
+.sch-faq .faq-toggle {
+  padding: 14px 18px; border-radius: 8px;
+  font-family: var(--sans); font-size: 15px; font-weight: 700;
+}
+.sch-faq .faq-chev { flex: none; display: grid; place-items: center; width: 22px; height: 22px; }
+.sch-faq .faq-chev svg { width: 20px; height: 20px; transition: transform .3s var(--ease); }
+.sch-faq .faq-toggle[aria-expanded="true"] .faq-chev svg { transform: rotate(180deg); }
+.sch-faq .faq-a { padding: 0 18px 18px; }
+.sch-faq .faq-a p { font-size: 14.5px; color: rgba(255, 255, 255, .9); }
+.sch-faq .faq-a a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
 
-.sch-perks { align-self: stretch; padding-left: 40px; border-left: 1.5px solid var(--line); }
-.sch-perks-title { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.1; color: var(--black); }
-.sch-perk-list { display: grid; gap: 18px; margin-top: 22px; }
-.sch-perk { display: flex; align-items: center; gap: 16px; font-size: 14px; line-height: 1.4; color: var(--text); }
-.sch-perk strong { display: block; font-size: 17px; font-weight: 700; color: var(--black); }
-.sch-perk a { color: var(--red-dark); text-decoration: underline; text-underline-offset: 2px; }
-.sch-perk a:hover { color: var(--red); }
-.sch-perk-icon {
-  flex: none; display: grid; place-items: center;
-  width: 58px; height: 58px; border-radius: 50%;
-  background: #fbe4e5; color: var(--red);
+/* ---------- CTA band ---------- */
+.sch-cta { padding: 24px 0 96px; background: #fff; }
+.sch-cta-band {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap;
+  padding: 32px 40px; border-radius: 14px; color: #fff;
+  background:
+    radial-gradient(120% 140% at 100% 100%, rgba(227, 18, 28, .75) 0%, rgba(227, 18, 28, 0) 55%),
+    linear-gradient(100deg, #121418 0%, #1a1c21 55%, #3a070c 100%);
+  box-shadow: 0 24px 50px rgba(16, 18, 22, .22);
 }
-.sch-perk-icon svg { width: 28px; height: 28px; }
+.sch-cta-band h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; }
+.sch-cta-band h2 em { color: #ff5c63; font-style: italic; }
+.sch-cta-band p { margin-top: 6px; font-size: 15px; color: rgba(255, 255, 255, .82); }
+
+/* ---------- Giving back ---------- */
+.sch-legacy {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center;
+  min-height: 520px; padding: 88px 0;
+  background: #07080b; color: #fff;
+}
+.sch-legacy-media {
+  position: absolute; inset: 0;
+  background: url("../assets/images/scholarship-graduate.webp") right center / cover no-repeat;
+  transform: scaleX(-1);
+}
+.sch-legacy-media::before {
+  content: ""; position: absolute; inset: 0;
+  /* media is mirrored, so this gradient darkens the visual right side for the copy */
+  background: linear-gradient(90deg, rgba(7, 8, 11, .95) 0%, rgba(7, 8, 11, .82) 40%, rgba(7, 8, 11, .25) 75%, rgba(7, 8, 11, .1) 100%);
+}
+.sch-legacy-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; padding-left: 48%; }
+.sch-legacy-kicker { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .8); }
+.sch-legacy-title { margin-top: 10px; font-family: var(--serif); font-weight: 700; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.1; }
+.sch-legacy-text { margin-top: 16px; max-width: 46ch; font-size: 16px; line-height: 1.6; color: rgba(255, 255, 255, .86); }
+.sch-legacy .btn { margin-top: 26px; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1180px) {
-  .sch-card { grid-template-columns: 1fr 1fr; }
-  .sch-perks { grid-column: 1 / -1; padding: 32px 0 0; border-left: 0; border-top: 1.5px solid var(--line); }
-  .sch-perk-list { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1100px) {
+  .sch-why-grid, .sch-field-grid { grid-template-columns: repeat(2, 1fr); }
+  .sch-steps { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .sch-step + .sch-step::before { display: none; }
+  .sch-apply-grid { grid-template-columns: 1fr; }
+  .sch-legacy-inner { padding-left: 40%; }
 }
 @media (max-width: 860px) {
-  .sch-card { grid-template-columns: 1fr; gap: 32px; padding: 32px 24px; }
-  .sch-perks { grid-column: auto; }
-  .sch-perk-list { grid-template-columns: 1fr; }
+  .sch-head { flex-direction: column; align-items: flex-start; }
+  .sch-head-lead { text-align: left; }
+  .sch-faq-grid { grid-template-columns: 1fr; gap: 28px; }
+  .sch-legacy-inner { padding-left: var(--gutter); }
+  .sch-legacy-media::before { background: rgba(7, 8, 11, .78); }
 }
 @media (max-width: 720px) {
-  .sch-hero { padding: 56px 0 160px; min-height: 0; }
-  .sch-hero-media { background-position: 72% center; }
-  .sch-hero-media::before {
-    background: linear-gradient(180deg, rgba(5, 5, 6, .78) 0%, rgba(5, 5, 6, .88) 55%, #050506 100%);
-  }
-  .sch-eyebrow { font-size: 13px; }
-  .sch-eyebrow::after { width: 64px; }
-  .sch-fields li { min-width: 0; flex: 1; padding: 4px 10px; font-size: 17px; }
-  .sch-fields svg { width: 40px; height: 40px; }
-  .sch-card { margin-top: -110px; border-radius: 18px; }
-  .sch-card-head { gap: 16px; }
-  .sch-card-icon { width: 64px; height: 60px; }
-  .sch-card-icon svg { width: 36px; height: 36px; }
-  .sch-card-title { padding-left: 16px; }
-  .sch-card-text { font-size: 16px; }
-  .sch-signup { padding-bottom: 64px; }
+  .sch-hero { min-height: 0; padding: 64px 0 72px; }
+  .sch-hero-media { background-position: 70% center; }
+  .sch-hero-media::before { background: linear-gradient(180deg, rgba(5, 5, 6, .55) 0%, rgba(5, 5, 6, .88) 60%); }
+  .sch-why, .sch-process { padding: 64px 0; }
+  .sch-support { padding-top: 64px; }
+  .sch-why-grid, .sch-field-grid, .sch-steps { grid-template-columns: 1fr; }
+  .sch-cta { padding-bottom: 64px; }
+  .sch-cta-band { padding: 28px 22px; }
+  .sch-legacy { min-height: 0; padding: 64px 0; }
 }

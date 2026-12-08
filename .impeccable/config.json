@@ -266,6 +266,15 @@
         ],
         "createdAt": "2026-12-08T02:22:49.669Z",
         "reason": "Claude triage: fc-benefit has no left border; the flagged edge is the open start of the strip (dividers sit between items), and footer-brand is the shared site footer"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "scholarship.html"
+        ],
+        "createdAt": "2026-12-08T02:26:10.224Z",
+        "reason": "user-supplied mockup shows the GIVING BACK label above the Legacy Scholarship heading"
       }
     ]
   }

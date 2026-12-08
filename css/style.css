@@ -1650,7 +1650,7 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 /* ---------- Author ---------- */
 .bk-author { background: #fff; padding: 72px 0 88px; }
 .bk-author-grid { display: grid; grid-template-columns: 360px 1fr; gap: 64px; align-items: center; max-width: 1040px; margin-inline: auto; }
-.bk-author-media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: 4px; box-shadow: 0 30px 50px -32px rgba(16, 18, 22, .6); }
+.bk-author-media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: 20px; box-shadow: 0 30px 50px -32px rgba(16, 18, 22, .6); }
 .bk-author-body .eyebrow { font-size: 14px; margin-bottom: 12px; }
 .bk-author-title { font-family: var(--serif); font-weight: 800; font-size: clamp(32px, 3.1vw, 44px); line-height: 1.08; color: var(--black); }
 .bk-author-role { margin-top: 10px; font-size: clamp(18px, 1.6vw, 22px); font-weight: 700; color: var(--red); }
@@ -1674,15 +1674,8 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
   position: relative; overflow: hidden;
   display: grid; grid-template-columns: auto 1fr auto; gap: 36px; align-items: center;
   padding: 38px 56px; border-radius: 14px; color: #fff;
-  background:
-    radial-gradient(60% 140% at 85% 0%, rgba(255, 70, 80, .45), transparent 60%),
-    radial-gradient(40% 120% at 0% 100%, rgba(0, 0, 0, .45), transparent 70%),
-    linear-gradient(100deg, #5e0409 0%, #9b0a12 45%, #c3101a 75%, #8a0910 100%);
+  background: #6e0410 url("../assets/images/book-cta-band.webp") left center / cover no-repeat;
   box-shadow: 0 30px 50px -30px rgba(120, 8, 14, .8);
-}
-.bk-cta-band::after {
-  content: ""; position: absolute; left: -10%; right: -10%; bottom: -112%; height: 140%; pointer-events: none;
-  border-radius: 50%; border-top: 1px solid rgba(255, 255, 255, .18);
 }
 .bk-cta-icon { width: 72px; height: 72px; color: #fff; }
 .bk-cta-copy { position: relative; z-index: 1; }

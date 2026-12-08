@@ -335,6 +335,31 @@
     });
   }
 
+  // ---------- Episode playback (inline YouTube player) ----------
+  if (epGrid) {
+    epGrid.addEventListener('click', function (e) {
+      var trigger = e.target.closest('[data-ep-play]');
+      if (!trigger || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      var card = trigger.closest('[data-video]');
+      var media = card && card.querySelector('.ep-media');
+      if (!media) return;
+      e.preventDefault();
+      var title = card.querySelector('h3');
+      var player = document.createElement('div');
+      player.className = 'ep-media ep-player';
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + card.dataset.video + '?autoplay=1&rel=0';
+      frame.title = title ? title.textContent.trim() : 'Podcast episode';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.allowFullscreen = true;
+      player.appendChild(frame);
+      media.replaceWith(player);
+      var watch = card.querySelector('.ep-watch');
+      if (watch) watch.remove();
+      frame.focus();
+    });
+  }
+
   // ---------- Article filters ----------
   var filterGroup = document.querySelector('[data-article-filters]');
   var articleGrid = document.querySelector('[data-article-grid]');

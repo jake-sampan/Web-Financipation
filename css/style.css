@@ -1277,10 +1277,11 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
    ========================================================================== */
 
 /* ---------- Hero ---------- */
-.articles-hero { background: #021426; min-height: 520px; }
-.articles-hero .page-hero-media { background-image: url("../assets/images/mission-building.webp"); background-position: right center; }
+.articles-hero { background: #050506; min-height: 520px; }
+/* team reviewing reports; the photo's own left side is already dark for the text */
+.articles-hero .page-hero-media { background-image: url("../assets/images/articles-hero.webp"); background-position: right center; }
 .articles-hero .page-hero-media::before {
-  background: linear-gradient(90deg, rgba(2, 12, 26, .75) 0%, rgba(2, 12, 26, .4) 40%, rgba(2, 12, 26, 0) 65%);
+  background: linear-gradient(90deg, rgba(5, 5, 6, .55) 0%, rgba(5, 5, 6, .2) 35%, rgba(5, 5, 6, 0) 55%);
 }
 .articles-hero .page-hero-title { max-width: 14ch; }
 
@@ -1377,7 +1378,7 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 @media (max-width: 1024px) {
   .articles-hero { min-height: 460px; }
   .articles-hero .page-hero-media { background-position: 72% center; }
-  .articles-hero .page-hero-media::before { background: linear-gradient(90deg, rgba(2, 12, 26, .92) 0%, rgba(2, 12, 26, .7) 55%, rgba(2, 12, 26, .3) 100%); }
+  .articles-hero .page-hero-media::before { background: linear-gradient(90deg, rgba(5, 5, 6, .92) 0%, rgba(5, 5, 6, .72) 55%, rgba(5, 5, 6, .35) 100%); }
   .art-featured-grid { grid-template-columns: 1fr; }
   .art-side-list { grid-template-rows: none; }
   .art-grid { grid-template-columns: repeat(2, 1fr); }

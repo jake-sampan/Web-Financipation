@@ -284,6 +284,15 @@
         ],
         "createdAt": "2026-12-08T02:38:31.194Z",
         "reason": "Claude triage: 'Next Step?' (#ff5c63) sits in the dark top-left of the CTA band (#121418 to #3a070c, at least 5.8:1); the red glow is confined to the bottom-right corner, measured in browser at 1024px and 375px"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "article-*.html"
+        ],
+        "createdAt": "2026-12-08T14:39:46.560Z",
+        "reason": "agent: the label above the newsletter heading appears in the article mockup the user supplied"
       }
     ]
   }

@@ -417,6 +417,26 @@
     document.querySelectorAll('.pp-section[id]').forEach(function (s) { ppIo.observe(s); });
   }
 
+  // ---------- Article share buttons ----------
+  document.querySelectorAll('[data-share]').forEach(function (link) {
+    link.href = link.getAttribute('data-share') + encodeURIComponent(window.location.href);
+  });
+  var shareCopy = document.querySelector('[data-share-copy]');
+  if (shareCopy) {
+    var shareMsg = document.querySelector('.post-share-msg');
+    shareCopy.addEventListener('click', function () {
+      var say = function (text) {
+        shareMsg.textContent = text;
+        setTimeout(function () { shareMsg.textContent = ''; }, 2500);
+      };
+      if (!navigator.clipboard) { say('Copy the link from your address bar.'); return; }
+      navigator.clipboard.writeText(window.location.href).then(
+        function () { say('Link copied'); },
+        function () { say('Copy the link from your address bar.'); }
+      );
+    });
+  }
+
   // ---------- Footer year ----------
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();

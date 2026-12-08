@@ -1470,12 +1470,30 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 }
 
 /* ---------- Hero ---------- */
-.bk-hero { position: relative; overflow: hidden; background: #000; color: #fff; padding: 88px 0 96px; }
-.bk-hero::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(50% 70% at 75% 55%, rgba(80, 86, 100, .28), transparent 70%);
+.bk-hero {
+  position: relative; overflow: hidden; background: #000; color: #fff;
+  min-height: 560px; display: flex; align-items: center; padding: 96px 0;
 }
-.bk-hero-grid { position: relative; display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: center; }
+/* Book mockup as the hero background, anchored right */
+.bk-hero-bg {
+  position: absolute; top: 0; right: max(0px, calc((100% - 1440px) / 2));
+  height: 100%; width: auto; max-width: none; aspect-ratio: 912 / 730;
+  object-fit: cover; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 35%), linear-gradient(0deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 35%), linear-gradient(0deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
+/* Fade the image into black so the copy on the left stays readable */
+.bk-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(90deg, #000 0%, #000 38%, rgba(0, 0, 0, .55) 52%, rgba(0, 0, 0, 0) 68%),
+    linear-gradient(0deg, rgba(0, 0, 0, .6) 0%, transparent 22%, transparent 80%, rgba(0, 0, 0, .5) 100%);
+}
+.bk-hero > .container { width: 100%; }
+.bk-hero-grid { position: relative; z-index: 2; display: block; }
+.bk-hero-copy { max-width: 560px; }
 .bk-hero-title {
   font-family: var(--serif); font-weight: 700;
   font-size: clamp(38px, 4.4vw, 58px); line-height: 1.08; letter-spacing: -.01em; max-width: 14ch;
@@ -1484,12 +1502,6 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 .bk-hero-text { margin-top: 22px; max-width: 44ch; font-size: 17px; color: rgba(255, 255, 255, .86); }
 .bk-hero .btn-row { margin-top: 32px; }
 
-.bk-hero-visual { position: relative; }
-.bk-hero-img {
-  display: block; width: 100%; height: auto;
-  -webkit-mask-image: radial-gradient(75% 80% at 50% 48%, #000 62%, transparent 100%);
-  mask-image: radial-gradient(75% 80% at 50% 48%, #000 62%, transparent 100%);
-}
 
 /* Standing book */
 .bk-3d { position: absolute; left: 6%; bottom: 22px; z-index: 2; perspective: 1600px; }
@@ -1685,9 +1697,9 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
   .benefit-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 1024px) {
-  .bk-hero { padding: 64px 0 72px; }
-  .bk-hero-grid { grid-template-columns: 1fr; gap: 24px; }
-  .bk-hero-visual { max-width: 600px; width: 100%; margin-inline: auto; }
+  .bk-hero { padding: 72px 0; min-height: 500px; }
+  .bk-hero-bg { right: -10%; }
+  .bk-hero-copy { max-width: 480px; }
   .bk-about-grid { grid-template-columns: 1fr; gap: 44px; }
   .bk-about-intro { padding-right: 0; padding-bottom: 44px; border-right: 0; border-bottom: 1px solid var(--line); }
   .bk-inside-grid { grid-template-columns: 1fr; gap: 40px; }
@@ -1698,6 +1710,16 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
   .bk-cta-btn { grid-column: 1 / -1; justify-self: start; }
 }
 @media (max-width: 860px) {
+  /* Book hero: copy on top, mockup shows through at the bottom */
+  .bk-hero { display: block; min-height: 0; padding-bottom: min(78vw, 460px); }
+  .bk-hero-bg {
+    top: auto; bottom: 0; right: auto; left: 50%; transform: translateX(-50%);
+    width: min(118vw, 700px); height: auto; opacity: 1;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 88%, transparent 100%);
+  }
+  .bk-hero::before { background: linear-gradient(180deg, rgba(0, 0, 0, .9) 0%, rgba(0, 0, 0, .6) 45%, rgba(0, 0, 0, 0) 70%); }
+
   /* Vertical timeline */
   .timeline { grid-template-columns: 1fr; gap: 0; margin-top: 32px; }
   .timeline::before { left: 17.5px; right: auto; top: 18px; bottom: 18px; width: 1px; height: auto; }
@@ -1709,7 +1731,7 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
   .tl-label::after { display: none; }
 }
 @media (max-width: 720px) {
-  .bk-hero { padding: 48px 0 56px; }
+  .bk-hero { padding-top: 48px; }
   .bk-hero .btn-row .btn { flex: 1 1 100%; }
   .bk-3d { left: 2%; bottom: 16px; }
   .bk-3d-book { width: 176px; --t: 26px; }

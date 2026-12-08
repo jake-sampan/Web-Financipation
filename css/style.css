@@ -1994,9 +1994,9 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 .bkp-kicker-light { color: #fff; }
 
 /* ---------- Benefits strip ---------- */
-.bkp-benefits { background: var(--light); border-bottom: 1px solid var(--line); }
+.bkp-benefits { background: var(--light); border-bottom: 1px solid var(--line); padding: 34px 0; }
 .bkp-benefit-list { display: grid; grid-template-columns: repeat(3, 1fr); }
-.bkp-benefit { display: flex; align-items: flex-start; gap: 18px; padding: 34px 32px; }
+.bkp-benefit { display: flex; align-items: flex-start; gap: 18px; padding: 4px 32px; }
 .bkp-benefit:first-child { padding-left: 0; }
 .bkp-benefit + .bkp-benefit { border-left: 1px solid #d3d7df; }
 .bkp-benefit-icon { width: 30px; height: 30px; flex: none; color: var(--red); margin-top: 2px; }
@@ -2077,9 +2077,7 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
   position: relative; overflow: hidden;
   display: flex; align-items: center; justify-content: space-between; gap: 32px;
   padding: 34px 52px; border-radius: 12px; color: #fff;
-  background:
-    radial-gradient(50% 160% at 80% 0%, rgba(255, 60, 70, .35), transparent 60%),
-    linear-gradient(100deg, #3a0306 0%, #7c0810 45%, #b30d17 80%, #8a0910 100%);
+  background: linear-gradient(100deg, #3a0306 0%, #7c0810 45%, #a50c15 80%, #8a0910 100%);
   box-shadow: 0 30px 50px -30px rgba(120, 8, 14, .8);
 }
 .bkp-cta-band::after {
@@ -2095,7 +2093,8 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 /* ---------- Bookkeeping: responsive ---------- */
 @media (max-width: 1024px) {
   .bkp-hero { min-height: 480px; padding: 64px 0 80px; }
-  .bkp-benefit { padding: 28px 22px; }
+  .bkp-benefits { padding: 28px 0; }
+  .bkp-benefit { padding: 4px 22px; }
   .bkp-card-grid { grid-template-columns: repeat(2, 1fr); }
   .bkp-steps { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
   .bkp-steps::before { display: none; }
@@ -2106,6 +2105,7 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
   .bkp-hero { min-height: 0; padding: 48px 0 72px; }
   .bkp-hero .btn-row .btn { flex: 1 1 100%; }
   .bkp-benefit-list { grid-template-columns: 1fr; }
+  .bkp-benefits { padding: 6px 0; }
   .bkp-benefit,
   .bkp-benefit:first-child { padding: 22px 0; }
   .bkp-benefit + .bkp-benefit { border-left: 0; border-top: 1px solid #d3d7df; }

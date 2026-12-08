@@ -1799,7 +1799,8 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 .tax-step-num {
   width: 56px; height: 56px; margin-inline: auto; border-radius: 50%;
   display: grid; place-items: center; background: var(--red); color: #fff;
-  font-family: var(--serif); font-weight: 700; font-size: 19px;
+  font-weight: 700; font-size: 17px; line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
   box-shadow: 0 0 0 6px rgba(227, 18, 28, .12);
 }
 .tax-step h3 { margin-top: 20px; font-family: var(--serif); font-size: 20px; line-height: 1.2; color: var(--black); }

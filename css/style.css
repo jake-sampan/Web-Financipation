@@ -1187,10 +1187,8 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 /* ---------- Podcast newsletter ---------- */
 .pod-news {
   position: relative; overflow: hidden; color: #fff;
-  background:
-    radial-gradient(60% 90% at 85% 60%, rgba(227, 18, 28, .22), transparent 60%),
-    linear-gradient(100deg, rgba(8, 9, 12, .96) 0%, rgba(8, 9, 12, .82) 45%, rgba(8, 9, 12, .35) 100%),
-    #0b0c0f url("../assets/images/dark-wave-bg.webp") center bottom / cover no-repeat;
+  /* coffee mug and laptop photo; its left side is already dark for the text */
+  background: #050506 url("../assets/images/podcast-newsletter-bg.webp") right center / cover no-repeat;
   padding: 104px 0;
 }
 .pod-news-inner { position: relative; }
@@ -1244,7 +1242,11 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
   .topics { padding: 64px 0; }
   .topic-grid { grid-template-columns: repeat(2, 1fr); }
   .topic-grid li:last-child { grid-column: 1 / -1; }
-  .pod-news { padding: 72px 0; }
+  .pod-news {
+    padding: 72px 0;
+    background-image: linear-gradient(rgba(5, 5, 6, .6), rgba(5, 5, 6, .6)), url("../assets/images/podcast-newsletter-bg.webp");
+    background-position: center, 72% center;
+  }
   .pod-news-form .btn { flex: 1 1 100%; }
   .pod-services { padding: 64px 0 130px; }
   .pod-services-grid { grid-template-columns: 1fr; }

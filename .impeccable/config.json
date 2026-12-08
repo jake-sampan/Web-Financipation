@@ -92,6 +92,90 @@
         ],
         "createdAt": "2026-12-07T16:35:17.835Z",
         "reason": "Claude: .topic::after is a full-width bottom hover underline on a photo tile, not a side bar"
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-12-07T23:49:16.289Z",
+        "reason": "task brief: Arial Narrow is only used to imitate the printed cover's condensed lettering on the CSS placeholder book cover; site body font Plus Jakarta Sans is mandated by the task"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "book.html"
+        ],
+        "createdAt": "2026-12-07T23:49:29.007Z",
+        "reason": "scheduled task brief and design-refs/book-page-reference.webp specify an eyebrow above every section heading, matching the site's existing eyebrow pattern"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "book.html"
+        ],
+        "createdAt": "2026-12-07T23:49:29.180Z",
+        "reason": "scheduled task brief and mockup specify the BOOK eyebrow above the hero H1"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "articles.html"
+        ],
+        "createdAt": "2026-12-07T23:49:56.260Z",
+        "reason": "Scheduled task brief: hero must use red italic 'Freedom.' per design-refs/articles-page-reference.webp, matching other site heroes"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "articles.html"
+        ],
+        "createdAt": "2026-12-07T23:49:56.427Z",
+        "reason": "Scheduled task brief: eyebrow 'INSIGHTS' with red underline required by the Articles mockup"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "articles.html"
+        ],
+        "createdAt": "2026-12-07T23:49:56.597Z",
+        "reason": "Scheduled task brief: 'KEY TOPICS' eyebrow above 'Put Insights Into Action.' required by the Articles mockup"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "tax-preparation.html"
+        ],
+        "createdAt": "2026-12-07T23:57:36.966Z",
+        "reason": "Scheduled task spec requires eyebrow 'TAX PREPARATION' above the hero H1; site-wide eyebrow pattern"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "tax-preparation.html"
+        ],
+        "createdAt": "2026-12-07T23:57:37.133Z",
+        "reason": "Scheduled task spec requires the closing CTA to repeat eyebrow 'TAX PREPARATION' above its H2; site-wide eyebrow pattern"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "bookkeeping.html"
+        ],
+        "createdAt": "2026-12-08T00:02:49.562Z",
+        "reason": "Claude, per the scheduled task brief and design-refs/bookkeeping-page-reference.webp, which specify the WHAT WE HANDLE / OUR PROCESS eyebrows"
+      },
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-08T00:02:49.773Z",
+        "reason": "Claude: established site body font; scheduled task brief requires Plus Jakarta Sans and forbids a new design system"
       }
     ]
   }

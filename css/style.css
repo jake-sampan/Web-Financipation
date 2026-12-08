@@ -2346,19 +2346,9 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
    ========================================================================== */
 
 /* ---------- Hero ---------- */
-.sub-hero {
-  position: relative; overflow: hidden; isolation: isolate;
-  background: radial-gradient(55% 70% at 85% 35%, rgba(227, 18, 28, .14), transparent 70%), var(--black);
-  color: #fff; padding: 76px 0 170px;
-}
-.sub-waves {
-  position: absolute; z-index: -1; top: 0; right: 0; height: 100%; width: min(68%, 1000px);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%), linear-gradient(180deg, #000 70%, transparent 98%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 30%), linear-gradient(180deg, #000 70%, transparent 98%);
-  mask-composite: intersect;
-}
-.sub-glow { filter: blur(3px); opacity: .8; }
+/* one wave image runs behind both the hero and the sign-up card */
+.sub-stage { background: #000 url("../assets/images/subscribe-bg.webp") right top / cover no-repeat; }
+.sub-hero { position: relative; color: #fff; padding: 76px 0 170px; }
 .sub-hero-inner { position: relative; }
 .sub-eyebrow {
   display: flex; align-items: center; gap: 18px;
@@ -2385,12 +2375,7 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 .sub-topics span { flex: 1; display: flex; align-items: center; }
 
 /* ---------- Sign-up card ---------- */
-.sub-signup {
-  position: relative; padding: 0 0 96px;
-  background:
-    radial-gradient(70% 100% at 70% 100%, rgba(227, 18, 28, .38), transparent 65%),
-    var(--black);
-}
+.sub-signup { position: relative; padding: 0 0 96px; }
 .sub-card {
   position: relative; z-index: 1; margin-top: -120px;
   display: grid; grid-template-columns: 1.1fr 1fr 1.05fr; gap: 40px; align-items: center;
@@ -2449,9 +2434,16 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
   .sub-card { grid-template-columns: 1fr; padding: 32px 28px; }
   .sub-perks { padding: 32px 0 0; border-left: 0; border-top: 1.5px solid var(--line); }
 }
+/* stacked layout is much taller than the image: show it at the top only */
+@media (max-width: 1024px) {
+  .sub-stage {
+    background:
+      linear-gradient(rgba(0, 0, 0, .6) 420px, #000 640px, transparent 640px) top / 100% 100% no-repeat,
+      #000 url("../assets/images/subscribe-bg.webp") 82% top / auto 640px no-repeat;
+  }
+}
 @media (max-width: 720px) {
   .sub-hero { padding: 52px 0 140px; }
-  .sub-waves { width: 100%; opacity: .45; }
   .sub-eyebrow { font-size: 12px; }
   .sub-eyebrow::after { width: 64px; }
   .sub-lead { font-size: 16.5px; }

@@ -293,6 +293,33 @@
         ],
         "createdAt": "2026-12-08T14:39:46.560Z",
         "reason": "agent: the label above the newsletter heading appears in the article mockup the user supplied"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "404.html"
+        ],
+        "createdAt": "2026-12-08T15:16:21.203Z",
+        "reason": "Claude: red italic Playfair <em> in the hero headline is the site's established style (.hero-title em, .page-hero-title em, .legacy-title em on other pages)"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "404.html"
+        ],
+        "createdAt": "2026-12-08T15:16:21.331Z",
+        "reason": "Claude: reuses the site-wide .sub-eyebrow label with red rule, used on Subscribe and other page heroes"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "404.html"
+        ],
+        "createdAt": "2026-12-08T15:16:21.457Z",
+        "reason": "Claude: flagged line is the shared footer brand block (same markup on every page); it has no border or background of its own"
       }
     ]
   }

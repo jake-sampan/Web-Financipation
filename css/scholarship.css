@@ -1,0 +1,150 @@
+/* ==========================================================================
+   Scholarship page (scholarship.html)
+   Kept in its own file while css/style.css is being edited elsewhere;
+   safe to merge into style.css later (all selectors are prefixed .sch-).
+   ========================================================================== */
+
+/* ---------- Hero ---------- */
+.sch-hero {
+  position: relative; overflow: hidden;
+  background: #050506; color: #fff;
+  padding: 96px 0 200px;
+  min-height: 640px;
+}
+.sch-hero-media {
+  position: absolute; inset: 0;
+  background: url("../assets/images/legacy-scholarship.webp") right center / cover no-repeat;
+}
+.sch-hero-media::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 5, 6, .92) 0%, rgba(5, 5, 6, .7) 38%, rgba(5, 5, 6, 0) 62%),
+    linear-gradient(180deg, rgba(5, 5, 6, 0) 60%, #050506 100%);
+}
+.sch-hero-inner { position: relative; z-index: 1; }
+
+.sch-eyebrow {
+  display: flex; align-items: center; gap: 18px;
+  font-size: 15px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+  color: #fff;
+}
+.sch-eyebrow::after { content: ""; width: 136px; height: 3px; border-radius: 2px; background: var(--red); flex: none; }
+
+.sch-title {
+  margin-top: 18px;
+  font-family: var(--serif); font-weight: 800;
+  font-size: clamp(56px, 7.4vw, 104px); line-height: 1; letter-spacing: -.02em;
+}
+.sch-lead { margin-top: 22px; max-width: 48ch; font-size: clamp(17px, 1.45vw, 20px); line-height: 1.5; color: rgba(255, 255, 255, .88); }
+
+.sch-fields { display: flex; margin-top: 40px; }
+.sch-fields li {
+  display: grid; justify-items: center; align-content: start; gap: 12px;
+  min-width: 150px; padding: 4px 32px;
+  font-family: var(--serif); font-weight: 700; font-size: 22px; line-height: 1.1; text-align: center;
+}
+.sch-fields li:first-child { padding-left: 0; }
+.sch-fields li + li { border-left: 2px solid rgba(255, 255, 255, .6); }
+.sch-fields svg { width: 50px; height: 50px; color: var(--red); }
+
+/* ---------- Updates card ---------- */
+.sch-signup {
+  position: relative;
+  background: #050506 url("../assets/images/dark-wave-bg.webp") center bottom / cover no-repeat;
+  padding: 0 0 96px;
+}
+.sch-card {
+  position: relative; z-index: 2;
+  margin-top: -150px;
+  display: grid; grid-template-columns: 1.05fr 1fr 1.05fr; gap: 44px; align-items: center;
+  padding: 44px 40px;
+  background: #fff; color: var(--text);
+  border-radius: 24px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .45);
+}
+
+.sch-card-head { display: flex; align-items: center; gap: 22px; }
+.sch-card-icon {
+  flex: none; display: grid; place-items: center;
+  width: 88px; height: 82px; border-radius: 14px;
+  background: var(--red-dark); color: #fff;
+}
+.sch-card-icon svg { width: 50px; height: 50px; }
+.sch-card-title {
+  padding-left: 22px; border-left: 3px solid var(--red);
+  font-family: var(--serif); font-weight: 700;
+  font-size: clamp(28px, 2.6vw, 38px); line-height: 1.12; color: var(--black);
+}
+.sch-card-text { margin-top: 24px; font-size: 17px; line-height: 1.55; color: var(--text); max-width: 40ch; }
+
+.sch-form { display: grid; gap: 14px; }
+.sch-field { position: relative; }
+.sch-field-icon {
+  position: absolute; left: 18px; top: 26px; translate: 0 -50%;
+  width: 22px; height: 22px; color: #3a3d44; pointer-events: none;
+}
+.sch-field input {
+  width: 100%; height: 52px; padding: 0 16px 0 54px;
+  border: 1.5px solid #d4d7de; border-radius: 10px; background: #fff;
+  font-size: 16px; color: var(--text);
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.sch-field input::placeholder { color: #50545c; }
+.sch-field input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(227, 18, 28, .18); }
+.sch-field input[aria-invalid="true"] { border-color: #c4111a; }
+.sch-error { margin-top: 6px; font-size: 13px; color: #c4111a; }
+.sch-error:empty { display: none; }
+
+.sch-submit {
+  min-height: 54px; border-radius: 10px;
+  background: var(--red-dark); color: #fff; font-size: 18px;
+}
+.sch-submit:hover { background: #8f0b11; translate: 0 -3px; }
+.sch-privacy { font-size: 13px; text-align: center; color: var(--text); }
+.sch-status { font-size: 14px; text-align: center; }
+.sch-status:empty { display: none; }
+.sch-status.is-success { padding: 12px 14px; border-radius: 8px; background: #eaf7ee; color: #1d6b37; }
+
+.sch-perks { align-self: stretch; padding-left: 40px; border-left: 1.5px solid var(--line); }
+.sch-perks-title { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.1; color: var(--black); }
+.sch-perk-list { display: grid; gap: 18px; margin-top: 22px; }
+.sch-perk { display: flex; align-items: center; gap: 16px; font-size: 14px; line-height: 1.4; color: var(--text); }
+.sch-perk strong { display: block; font-size: 17px; font-weight: 700; color: var(--black); }
+.sch-perk a { color: var(--red-dark); text-decoration: underline; text-underline-offset: 2px; }
+.sch-perk a:hover { color: var(--red); }
+.sch-perk-icon {
+  flex: none; display: grid; place-items: center;
+  width: 58px; height: 58px; border-radius: 50%;
+  background: #fbe4e5; color: var(--red);
+}
+.sch-perk-icon svg { width: 28px; height: 28px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1180px) {
+  .sch-card { grid-template-columns: 1fr 1fr; }
+  .sch-perks { grid-column: 1 / -1; padding: 32px 0 0; border-left: 0; border-top: 1.5px solid var(--line); }
+  .sch-perk-list { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 860px) {
+  .sch-card { grid-template-columns: 1fr; gap: 32px; padding: 32px 24px; }
+  .sch-perks { grid-column: auto; }
+  .sch-perk-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .sch-hero { padding: 56px 0 160px; min-height: 0; }
+  .sch-hero-media { background-position: 72% center; }
+  .sch-hero-media::before {
+    background: linear-gradient(180deg, rgba(5, 5, 6, .78) 0%, rgba(5, 5, 6, .88) 55%, #050506 100%);
+  }
+  .sch-eyebrow { font-size: 13px; }
+  .sch-eyebrow::after { width: 64px; }
+  .sch-fields li { min-width: 0; flex: 1; padding: 4px 10px; font-size: 17px; }
+  .sch-fields svg { width: 40px; height: 40px; }
+  .sch-card { margin-top: -110px; border-radius: 18px; }
+  .sch-card-head { gap: 16px; }
+  .sch-card-icon { width: 64px; height: 60px; }
+  .sch-card-icon svg { width: 36px; height: 36px; }
+  .sch-card-title { padding-left: 16px; }
+  .sch-card-text { font-size: 16px; }
+  .sch-signup { padding-bottom: 64px; }
+}

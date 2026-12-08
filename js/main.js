@@ -120,6 +120,46 @@
     });
   }
 
+  // ---------- Subscribe page form ----------
+  var subForm = document.getElementById('subscribe-form');
+  if (subForm) {
+    var subName = subForm.querySelector('#sf-name');
+    var subEmail = subForm.querySelector('#sf-email');
+    var subStatus = subForm.querySelector('.form-status');
+    var subEmailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    var setSubError = function (input, text) {
+      var err = document.getElementById(input.id + '-error');
+      err.textContent = text;
+      if (text) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+      return !text;
+    };
+
+    [subName, subEmail].forEach(function (input) {
+      input.addEventListener('input', function () {
+        if (input.getAttribute('aria-invalid')) setSubError(input, '');
+      });
+    });
+
+    subForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      subStatus.textContent = '';
+      subStatus.className = 'form-status';
+
+      var nameOk = setSubError(subName, subName.value.trim().length >= 2 ? '' : 'Please enter your full name.');
+      var emailOk = setSubError(subEmail, subEmailPattern.test(subEmail.value.trim()) ? '' : 'Please enter a valid email address.');
+      if (!nameOk) { subName.focus(); return; }
+      if (!emailOk) { subEmail.focus(); return; }
+
+      // TODO: connect to the email marketing provider (e.g. Mailchimp, ConvertKit).
+      var first = subName.value.trim().split(/\s+/)[0];
+      subStatus.textContent = 'Thanks, ' + first + '! You’re on the list. Check your inbox to confirm your subscription.';
+      subStatus.classList.add('is-success');
+      subForm.reset();
+    });
+  }
+
   // ---------- Testimonial slider ----------
   document.querySelectorAll('[data-slider]').forEach(function (slider) {
     var slides = slider.querySelectorAll('.slide');
@@ -337,6 +377,21 @@
     });
   });
 
+  // ---------- Privacy policy: highlight current section in the sidebar ----------
+  var ppLinks = document.querySelectorAll('.pp-toc-list a');
+  if (ppLinks.length && 'IntersectionObserver' in window) {
+    var ppMap = {};
+    ppLinks.forEach(function (a) { ppMap[a.getAttribute('href').slice(1)] = a; });
+    var ppSetCurrent = function (id) {
+      ppLinks.forEach(function (a) { a.classList.remove('is-current'); a.removeAttribute('aria-current'); });
+      if (ppMap[id]) { ppMap[id].classList.add('is-current'); ppMap[id].setAttribute('aria-current', 'location'); }
+    };
+    var ppIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { if (entry.isIntersecting) ppSetCurrent(entry.target.id); });
+    }, { rootMargin: '-110px 0px -65% 0px' });
+    document.querySelectorAll('.pp-section[id]').forEach(function (s) { ppIo.observe(s); });
+  }
+
   // ---------- Footer year ----------
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
@@ -350,7 +405,8 @@
     '.art-lead, .art-side, .art-card, .art-news-inner, ' +
     '.bk-hero-copy, .bk-about-intro, .glance, .bk-benefits-title, .benefit, .bk-inside-media, .bk-inside-body, .bk-chapters-head, .timeline, .bk-author-media, .bk-author-body, .reader, .bk-cta-band, ' +
     '.tax-card, .tax-step, .tax-split-intro, .tax-who-card, .tax-related-card, .faq, .tax-cta-inner, ' +
-    '.bkp-benefit, .bkp-handle-head, .bkp-card, .bkp-process-head, .bkp-step, .bkp-split-intro, .bkp-related-card, .bkp-cta-band'
+    '.bkp-benefit, .bkp-handle-head, .bkp-card, .bkp-process-head, .bkp-step, .bkp-split-intro, .bkp-related-card, .bkp-cta-band, ' +
+    '.sub-card'
   );
 
   if ('IntersectionObserver' in window) {
@@ -364,5 +420,21 @@
       });
     }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
     revealTargets.forEach(function (el) { io.observe(el); });
+  }
+  // ---------- Terms: highlight the section in view ----------
+  var tocLinks = document.querySelectorAll('.terms-toc-list a');
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    var setCurrent = function (id) {
+      tocLinks.forEach(function (a) {
+        if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) setCurrent(entry.target.id);
+      });
+    }, { rootMargin: '-120px 0px -65% 0px' });
+    document.querySelectorAll('.terms-item[id]').forEach(function (el) { spy.observe(el); });
   }
 })();

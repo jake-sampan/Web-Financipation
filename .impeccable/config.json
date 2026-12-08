@@ -176,6 +176,60 @@
         "value": "plus jakarta sans",
         "createdAt": "2026-12-08T00:02:49.773Z",
         "reason": "Claude: established site body font; scheduled task brief requires Plus Jakarta Sans and forbids a new design system"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "terms.html"
+        ],
+        "createdAt": "2026-12-08T01:58:57.595Z",
+        "reason": "Design reference supplied by the user for the Terms page shows a red left bar on the active TOC item and on the signature card"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "subscribe.html"
+        ],
+        "createdAt": "2026-12-08T02:00:13.211Z",
+        "reason": "Claude: the 'Stay Informed' eyebrow is drawn in the user's supplied subscribe mockup"
+      },
+      {
+        "rule": "icon-tile-stack",
+        "value": "*",
+        "files": [
+          "subscribe.html"
+        ],
+        "createdAt": "2026-12-08T02:00:13.368Z",
+        "reason": "Claude: mail icon sits beside the heading at every width (checked in desktop and 390px screenshots), as in the user's mockup"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "scholarship.html"
+        ],
+        "createdAt": "2026-12-08T02:00:53.802Z",
+        "reason": "user confirmed: chose 'Scholarship, this layout' — element is in the supplied mockup (STAY INFORMED eyebrow)"
+      },
+      {
+        "rule": "icon-tile-stack",
+        "value": "*",
+        "files": [
+          "scholarship.html"
+        ],
+        "createdAt": "2026-12-08T02:00:53.932Z",
+        "reason": "user confirmed: chose 'Scholarship, this layout' — element is in the supplied mockup (mail tile beside heading; it sits side-by-side, not stacked)"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "scholarship.html"
+        ],
+        "createdAt": "2026-12-08T02:00:54.064Z",
+        "reason": "user confirmed: chose 'Scholarship, this layout' — element is in the supplied mockup (red divider between card icon and title)"
       }
     ]
   }

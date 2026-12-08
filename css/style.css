@@ -195,8 +195,9 @@ button, input, select, textarea { font: inherit; }
 .dropdown .mega-feature:hover { background: #22252c; color: #fff; }
 .mega-feature-kicker { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #ff5a62; }
 .mega-feature-title { margin-top: 10px; font-family: var(--serif); font-size: 21px; line-height: 1.2; }
-.mega-feature-text { margin-top: 8px; font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, .72); }
-.mega-feature-cta { margin-top: auto; padding-top: 18px; display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; }
+.mega-feature-text { margin: 8px 0 18px; font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, .72); }
+.mega-feature-cta { margin-top: auto; align-self: stretch; min-height: 44px; padding: 0 18px; border-radius: 6px; background: var(--red); display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 13.5px; font-weight: 700; transition: background-color .2s var(--ease); }
+.dropdown .mega-feature:hover .mega-feature-cta { background: var(--red-dark); }
 .mega-feature-cta svg { width: 16px; height: 16px; transition: translate .2s var(--ease); }
 .dropdown .mega-feature:hover .mega-feature-cta svg { translate: 4px 0; }
 
@@ -548,7 +549,8 @@ button, input, select, textarea { font: inherit; }
   .dropdown .mega-item:hover strong { color: #fff; }
   .dropdown .mega-feature { display: block; padding: 9px 0; background: none; border-radius: 0; }
   .dropdown .mega-feature:hover { background: none; }
-  .mega-feature-cta { padding-top: 0; font-size: 16px; color: #ff3b44; }
+  .mega-feature-cta { min-height: 0; padding: 0; background: none; font-size: 16px; color: #ff3b44; }
+  .dropdown .mega-feature:hover .mega-feature-cta { background: none; }
 
   .nav-actions { margin-top: auto; padding: 32px 0 0; border-left: 0; gap: 12px; }
   .nav-actions .btn { flex: 1; min-height: 52px; font-size: 15px; }
@@ -2424,9 +2426,16 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 
 .sub-perks { padding-left: 40px; border-left: 1.5px solid var(--line); }
 .sub-perks-title { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.1; color: var(--black); }
-.sub-perk-list { margin-top: 18px; display: grid; gap: 18px; }
-.sub-perk { display: flex; align-items: center; gap: 16px; font-size: 14px; line-height: 1.45; color: var(--muted); }
-.sub-perk strong { display: block; font-size: 16.5px; font-weight: 700; color: var(--black); }
+.sub-perk-list { margin-top: 8px; display: grid; gap: 4px; }
+/* same hover as the cards on the Articles page */
+.sub-perk {
+  display: flex; align-items: center; gap: 16px; margin-inline: -11px; padding: 10px; font-size: 14px; line-height: 1.45; color: var(--muted);
+  border: 1px solid transparent; border-radius: 12px; background: #fff;
+  transition: translate .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease);
+}
+.sub-perk:hover { translate: 0 -6px; border-color: rgba(227, 18, 28, .35); box-shadow: 0 24px 38px -26px rgba(16, 18, 22, .55); }
+.sub-perk:hover strong { color: var(--red); }
+.sub-perk strong { display: block; font-size: 16.5px; font-weight: 700; color: var(--black); transition: color .2s var(--ease); }
 .sub-perk-icon { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #fbe4e5; color: var(--red); }
 .sub-perk-icon svg { width: 26px; height: 26px; }
 
@@ -2602,8 +2611,14 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 /* ---------- FAQ (light) ---------- */
 .fc-faq { background: #fff; padding: 88px 0 24px; }
 .fc-faq .faq { margin-top: 24px; gap: 10px; }
-.fc-faq .faq-item { background: #fff; border: 1px solid var(--line); border-radius: 6px; }
-.fc-faq .faq-item:hover { background: #fafbfd; border-color: #cfd4dd; }
+.fc-faq .faq-item {
+  background: #fff; border: 1px solid var(--line); border-radius: 6px;
+  transition: translate .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease);
+}
+/* same hover as the cards on the Articles page */
+.fc-faq .faq-item:hover, .fc-faq .faq-item:has(.faq-toggle:focus-visible) { background: #fff; translate: 0 -6px; border-color: rgba(227, 18, 28, .35); box-shadow: 0 24px 38px -26px rgba(16, 18, 22, .55); }
+.fc-faq .faq-toggle span:first-child { transition: color .2s var(--ease); }
+.fc-faq .faq-item:hover .faq-toggle span:first-child, .fc-faq .faq-toggle:focus-visible span:first-child { color: var(--red); }
 .fc-faq .faq-item.is-open { background: #fff; border-color: rgba(227, 18, 28, .35); }
 .fc-faq .faq-toggle { color: var(--black); padding: 16px 20px; font-size: clamp(16px, 1.3vw, 17px); border-radius: 6px; }
 .fc-faq .faq-icon { width: 28px; height: 28px; border-color: transparent; color: var(--red); }
@@ -2614,6 +2629,9 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 
 /* ---------- CTA ---------- */
 .fc-cta { padding: 32px 0 96px; }
+.fc-cta .bkp-cta-band { background: #6b000e url("../assets/images/consulting-cta-bg.webp") left bottom / cover no-repeat; }
+.fc-cta .bkp-cta-band::after { content: none; }
+.fc-cta .bkp-cta-copy p { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .85); }
 
 /* ---------- Financial Consulting: responsive ---------- */
 @media (max-width: 1024px) {
@@ -2648,4 +2666,6 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
   .fc-steps { grid-template-columns: 1fr; gap: 32px; margin-top: 40px; }
   .fc-faq { padding: 64px 0 16px; }
   .fc-cta { padding: 24px 0 64px; }
+  /* the stacked band is tall: keep the bright wave below the copy */
+  .fc-cta .bkp-cta-band { background-image: linear-gradient(#6b000e 48%, rgba(107, 0, 14, 0) 92%), url("../assets/images/consulting-cta-bg.webp"); background-position: center, left bottom; }
 }

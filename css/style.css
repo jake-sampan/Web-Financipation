@@ -1947,3 +1947,183 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
   .tax-cta .btn { width: 100%; }
 }
 .js .tax-card.reveal, .js .tax-who-card.reveal, .js .tax-related-card.reveal { transition: opacity .7s var(--ease), transform .7s var(--ease), translate .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease); }
+
+/* ==========================================================================
+   Bookkeeping page (bkp-)
+   ========================================================================== */
+
+/* ---------- Hero ---------- */
+.bkp-hero { min-height: 560px; padding: 80px 0 96px; background: #0c0d10; }
+/* TODO: set the real photo here: url("../assets/images/bookkeeping-hero.webp") right center / cover no-repeat */
+.bkp-hero .page-hero-media {
+  background:
+    radial-gradient(55% 75% at 78% 38%, rgba(214, 220, 232, .16), transparent 70%),
+    radial-gradient(30% 40% at 66% 30%, rgba(255, 255, 255, .07), transparent 70%),
+    linear-gradient(115deg, #0a0b0e 0%, #121419 42%, #22252d 70%, #15171c 100%);
+}
+.bkp-hero .page-hero-media::before {
+  background: linear-gradient(90deg, rgba(8, 9, 12, .94) 0%, rgba(8, 9, 12, .72) 38%, rgba(8, 9, 12, 0) 72%);
+}
+/* Soft silver light wave along the bottom */
+.bkp-hero .page-hero-media::after {
+  content: ""; position: absolute; left: -15%; right: -15%; bottom: -78%; height: 100%; pointer-events: none;
+  border-radius: 50%;
+  border-top: 1.5px solid rgba(255, 255, 255, .5);
+  box-shadow: 0 -18px 50px -20px rgba(255, 255, 255, .22), inset 0 26px 60px -30px rgba(255, 255, 255, .18);
+  transform: rotate(-4deg);
+}
+.bkp-hero-title { max-width: 14ch; }
+.bkp-hero .page-hero-text { max-width: 42ch; }
+
+/* Breadcrumb eyebrow */
+.bkp-crumbs { margin-bottom: 22px; }
+.bkp-crumbs ol {
+  display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none;
+  font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff;
+}
+.bkp-crumbs li + li::before { content: "/"; margin-right: 6px; color: rgba(255, 255, 255, .7); }
+.bkp-crumbs a { transition: color .2s var(--ease); }
+.bkp-crumbs a:hover { color: var(--red); }
+.bkp-crumbs::after { content: ""; display: block; width: 34px; height: 3px; margin-top: 12px; border-radius: 2px; background: var(--red); }
+
+/* Small red/white uppercase label used above section titles */
+.bkp-kicker {
+  margin-bottom: 12px;
+  font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--red);
+}
+.bkp-kicker-light { color: #fff; }
+
+/* ---------- Benefits strip ---------- */
+.bkp-benefits { background: var(--light); border-bottom: 1px solid var(--line); }
+.bkp-benefit-list { display: grid; grid-template-columns: repeat(3, 1fr); }
+.bkp-benefit { display: flex; align-items: flex-start; gap: 18px; padding: 34px 32px; }
+.bkp-benefit:first-child { padding-left: 0; }
+.bkp-benefit + .bkp-benefit { border-left: 1px solid #d3d7df; }
+.bkp-benefit-icon { width: 30px; height: 30px; flex: none; color: var(--red); margin-top: 2px; }
+.bkp-benefit h2 { font-family: var(--serif); font-weight: 700; font-size: 19px; line-height: 1.25; color: var(--black); }
+.bkp-benefit p { margin-top: 6px; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+
+/* ---------- What we handle ---------- */
+.bkp-handle { background: #fff; padding: 88px 0 96px; }
+.bkp-handle-head .section-lead { max-width: 70ch; }
+.bkp-card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+.bkp-card {
+  padding: 26px 26px 28px; border: 1px solid var(--line); border-radius: 6px; background: #fff;
+  transition: translate .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease);
+}
+.bkp-card:hover { translate: 0 -4px; border-color: rgba(227, 18, 28, .35); box-shadow: 0 18px 36px -24px rgba(16, 18, 22, .35); }
+.bkp-card-icon { width: 30px; height: 30px; color: var(--red); }
+.bkp-card h3 { margin-top: 16px; font-family: var(--serif); font-weight: 700; font-size: 19px; line-height: 1.25; color: var(--black); }
+.bkp-card p { margin-top: 8px; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+.js .bkp-card.reveal { transition: opacity .7s var(--ease), transform .7s var(--ease), translate .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease); }
+
+/* ---------- Process ---------- */
+.bkp-process {
+  position: relative; overflow: hidden; color: #fff; padding: 72px 0 80px;
+  background:
+    radial-gradient(70% 120% at 0% 0%, rgba(160, 10, 18, .9), transparent 60%),
+    radial-gradient(60% 120% at 100% 100%, rgba(150, 8, 16, .75), transparent 60%),
+    linear-gradient(100deg, #6d050b 0%, #2a0507 45%, #0b0a0c 70%, #4a0408 100%);
+}
+.bkp-process .section-title { color: #fff; }
+.bkp-process .section-lead { margin-top: 10px; color: rgba(255, 255, 255, .85); }
+.bkp-steps { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin: 44px 0 0; padding: 0; list-style: none; }
+.bkp-steps::before {
+  content: ""; position: absolute; top: 20px; left: 20px; right: 12.5%; height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .35));
+}
+.bkp-step { position: relative; }
+.bkp-step-num {
+  position: relative; z-index: 1; display: grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1.5px solid var(--red); background: #1a0507; color: #fff;
+  font-size: 13px; font-weight: 700;
+  box-shadow: 0 0 0 4px rgba(227, 18, 28, .12);
+}
+.bkp-step h3 { margin-top: 18px; font-family: var(--serif); font-weight: 700; font-size: 21px; line-height: 1.2; }
+.bkp-step p { margin-top: 8px; max-width: 24ch; font-size: 14.5px; line-height: 1.55; color: rgba(255, 255, 255, .82); }
+
+/* ---------- Shared split layout (related + FAQ) ---------- */
+.bkp-split { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 56px; align-items: center; }
+.bkp-underline::after { content: ""; display: block; width: 46px; height: 3px; margin-top: 18px; border-radius: 2px; background: var(--red); }
+
+/* ---------- Related services ---------- */
+.bkp-related { background: #fff; padding: 88px 0; }
+.bkp-related-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.bkp-related-card {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center;
+  padding: 24px 22px; border: 1px solid var(--line); border-radius: 6px; background: #fff;
+  transition: translate .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease);
+}
+.bkp-related-card:hover { translate: 0 -4px; border-color: rgba(227, 18, 28, .4); box-shadow: 0 18px 36px -24px rgba(16, 18, 22, .35); }
+.bkp-related-icon { width: 40px; height: 40px; color: var(--red); }
+.bkp-related-text strong { display: block; font-family: var(--serif); font-weight: 700; font-size: 19px; line-height: 1.25; color: var(--black); }
+.bkp-related-text span { display: block; margin-top: 4px; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+.bkp-related-arrow { width: 20px; height: 20px; align-self: end; color: var(--red); transition: transform .25s var(--ease); }
+.bkp-related-card:hover .bkp-related-arrow { transform: translateX(4px); }
+
+/* ---------- FAQ ---------- */
+.bkp-faq {
+  color: #fff; padding: 88px 0;
+  background:
+    radial-gradient(60% 140% at 100% 100%, rgba(140, 8, 16, .85), transparent 65%),
+    linear-gradient(110deg, #120708 0%, #1d0709 45%, #4b050b 100%);
+}
+.bkp-faq .section-title { color: #fff; }
+
+/* ---------- CTA band ---------- */
+.bkp-cta { background: #fff; padding: 72px 0 88px; }
+.bkp-cta-band {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: space-between; gap: 32px;
+  padding: 34px 52px; border-radius: 12px; color: #fff;
+  background:
+    radial-gradient(50% 160% at 80% 0%, rgba(255, 60, 70, .35), transparent 60%),
+    linear-gradient(100deg, #3a0306 0%, #7c0810 45%, #b30d17 80%, #8a0910 100%);
+  box-shadow: 0 30px 50px -30px rgba(120, 8, 14, .8);
+}
+.bkp-cta-band::after {
+  content: ""; position: absolute; left: -10%; right: -10%; bottom: -120%; height: 140%; pointer-events: none;
+  border-radius: 50%; border-top: 1px solid rgba(255, 255, 255, .16);
+}
+.bkp-cta-copy { position: relative; z-index: 1; }
+.bkp-cta-copy h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 2.8vw, 34px); line-height: 1.15; }
+.bkp-cta-copy p { margin-top: 8px; font-size: 15.5px; color: rgba(255, 255, 255, .88); }
+.bkp-cta-btn { position: relative; z-index: 1; flex: none; background: #fff; color: var(--red); }
+.bkp-cta-btn:hover { background: var(--black); color: #fff; }
+
+/* ---------- Bookkeeping: responsive ---------- */
+@media (max-width: 1024px) {
+  .bkp-hero { min-height: 480px; padding: 64px 0 80px; }
+  .bkp-benefit { padding: 28px 22px; }
+  .bkp-card-grid { grid-template-columns: repeat(2, 1fr); }
+  .bkp-steps { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
+  .bkp-steps::before { display: none; }
+  .bkp-split { grid-template-columns: 1fr; gap: 32px; }
+  .bkp-cta-band { padding: 32px 36px; }
+}
+@media (max-width: 720px) {
+  .bkp-hero { min-height: 0; padding: 48px 0 72px; }
+  .bkp-hero .btn-row .btn { flex: 1 1 100%; }
+  .bkp-benefit-list { grid-template-columns: 1fr; }
+  .bkp-benefit,
+  .bkp-benefit:first-child { padding: 22px 0; }
+  .bkp-benefit + .bkp-benefit { border-left: 0; border-top: 1px solid #d3d7df; }
+  .bkp-handle { padding: 64px 0 72px; }
+  .bkp-card-grid { grid-template-columns: 1fr; gap: 14px; margin-top: 32px; }
+  .bkp-process { padding: 56px 0 64px; }
+  /* Vertical steps with a connecting line */
+  .bkp-steps { grid-template-columns: 1fr; gap: 0; margin-top: 32px; }
+  .bkp-steps::before { display: block; top: 20px; bottom: 20px; left: 19.5px; right: auto; width: 1px; height: auto; }
+  .bkp-step { display: grid; grid-template-columns: 40px 1fr; column-gap: 18px; padding-bottom: 28px; }
+  .bkp-step:last-child { padding-bottom: 0; }
+  .bkp-step-num { grid-row: 1 / span 2; }
+  .bkp-step h3 { margin-top: 6px; font-size: 19px; }
+  .bkp-step p { max-width: none; }
+  .bkp-related,
+  .bkp-faq { padding: 64px 0; }
+  .bkp-related-grid { grid-template-columns: 1fr; gap: 14px; }
+  .bkp-cta { padding: 56px 0 64px; }
+  .bkp-cta-band { flex-direction: column; align-items: flex-start; padding: 30px 24px; }
+  .bkp-cta-btn { width: 100%; }
+}

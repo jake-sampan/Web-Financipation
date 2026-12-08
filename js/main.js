@@ -349,7 +349,8 @@
     '.featured-card, .episodes-head, .ep-card, .topic, .pod-news-inner, .pod-services-intro, .mini-service, ' +
     '.art-lead, .art-side, .art-card, .art-news-inner, ' +
     '.bk-hero-copy, .bk-about-intro, .glance, .bk-benefits-title, .benefit, .bk-inside-media, .bk-inside-body, .bk-chapters-head, .timeline, .bk-author-media, .bk-author-body, .reader, .bk-cta-band, ' +
-    '.tax-card, .tax-step, .tax-split-intro, .tax-who-card, .tax-related-card, .faq, .tax-cta-inner'
+    '.tax-card, .tax-step, .tax-split-intro, .tax-who-card, .tax-related-card, .faq, .tax-cta-inner, ' +
+    '.bkp-benefit, .bkp-handle-head, .bkp-card, .bkp-process-head, .bkp-step, .bkp-split-intro, .bkp-related-card, .bkp-cta-band'
   );
 
   if ('IntersectionObserver' in window) {

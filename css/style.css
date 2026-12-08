@@ -1590,8 +1590,10 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 .bk-inside-media img { display: block; width: 100%; height: auto; }
 .bk-inside-body .eyebrow { margin-bottom: 10px; }
 .learn-list { margin-top: 26px; display: grid; gap: 18px; }
-.learn-list li { display: grid; grid-template-columns: 24px 1fr; gap: 14px; }
-.learn-check { width: 22px; height: 22px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; margin-top: 1px; }
+.learn-list li { display: grid; grid-template-columns: 24px 1fr; gap: 14px; transition: translate .3s var(--ease); }
+.learn-list li:hover { translate: 0 -4px; }
+.learn-check { width: 22px; height: 22px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; margin-top: 1px; transition: scale .25s var(--ease), background-color .25s var(--ease); }
+.learn-list li:hover .learn-check { scale: 1.12; background: var(--red-dark); }
 .learn-check svg { width: 13px; height: 13px; }
 .learn-list h3 { font-size: 15.5px; font-weight: 700; color: var(--black); line-height: 1.35; }
 .learn-list p { margin-top: 3px; font-size: 14.5px; line-height: 1.55; color: var(--muted); }

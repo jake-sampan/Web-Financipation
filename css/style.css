@@ -1364,10 +1364,13 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 .art-news {
   position: relative; overflow: hidden; color: #fff;
   background:
-    linear-gradient(90deg, rgba(8, 9, 12, .94) 0%, rgba(8, 9, 12, .8) 45%, rgba(8, 9, 12, .62) 100%),
-    #0b0c0f url("../assets/images/hero-podcast.webp") center / cover no-repeat;
+    linear-gradient(90deg, rgba(8, 9, 12, .8) 0%, rgba(8, 9, 12, .45) 45%, rgba(8, 9, 12, .3) 100%),
+    #0b0c0f url("../assets/images/articles-newsletter-bg.webp") center 65% / cover no-repeat;
+  min-height: 800px; display: flex; align-items: center;
   padding: 112px 0;
 }
+.art-news > .container { width: 100%; }
+.art-news .pod-news-text { max-width: 440px; }
 .art-news-inner { display: grid; grid-template-columns: 1fr minmax(320px, 520px); gap: 32px 56px; align-items: center; }
 .art-news .pod-news-form { margin-top: 0; max-width: none; }
 .art-news .perks { margin-top: 16px; font-size: 13.5px; }
@@ -1404,7 +1407,7 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
   .art-pill { flex: none; }
   .art-grid { grid-template-columns: 1fr; gap: 18px; }
 
-  .art-news { padding: 72px 0; }
+  .art-news { min-height: 0; padding: 72px 0; }
   .art-news .pod-news-form .btn { flex: 1 1 100%; }
 }
 

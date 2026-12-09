@@ -104,7 +104,7 @@
       var value = input.value.trim();
       msg.classList.remove('is-error', 'is-success');
 
-      if (!emailPattern.test(value)) {
+      if (value && !emailPattern.test(value)) {
         msg.textContent = 'Please enter a valid email address.';
         msg.classList.add('is-error');
         input.setAttribute('aria-invalid', 'true');
@@ -112,11 +112,10 @@
         return;
       }
 
-      input.removeAttribute('aria-invalid');
-      // TODO: connect to the email marketing provider (e.g. Mailchimp, ConvertKit).
-      msg.textContent = 'Thank you for subscribing! Check your inbox to confirm.';
-      msg.classList.add('is-success');
-      form.reset();
+      // Every Subscribe button leads to the Subscribe page; carry the email
+      // over (without putting it in the URL) so it doesn't need retyping.
+      try { if (value) sessionStorage.setItem('fp-subscribe-email', value); } catch (err) {}
+      window.location.href = form.getAttribute('action') || 'subscribe.html';
     });
   }
 
@@ -170,6 +169,15 @@
     var subEmail = subForm.querySelector('#sf-email');
     var subStatus = subForm.querySelector('.form-status');
     var subEmailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    try {
+      var carried = sessionStorage.getItem('fp-subscribe-email');
+      if (carried) {
+        sessionStorage.removeItem('fp-subscribe-email');
+        subEmail.value = carried;
+        subName.focus();
+      }
+    } catch (err) {}
 
     var setSubError = function (input, text) {
       var err = document.getElementById(input.id + '-error');

@@ -184,7 +184,7 @@
 .sch-legacy {
   position: relative; overflow: hidden;
   display: flex; align-items: center;
-  min-height: 520px; padding: 88px 0;
+  min-height: 600px; padding: 128px 0;
   background: #07080b; color: #fff;
 }
 .sch-legacy-media {
@@ -226,5 +226,5 @@
   .sch-why-grid, .sch-field-grid, .sch-steps { grid-template-columns: 1fr; }
   .sch-cta { padding-bottom: 64px; }
   .sch-cta-band { padding: 28px 22px; background-size: cover; background-position: 72% center; }
-  .sch-legacy { min-height: 0; padding: 64px 0; }
+  .sch-legacy { min-height: 0; padding: 104px 0; }
 }

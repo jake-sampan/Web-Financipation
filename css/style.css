@@ -1468,8 +1468,8 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 }
 /* Book mockup as the hero background, anchored right */
 .bk-hero-bg {
-  position: absolute; top: 0; right: max(0px, calc((100% - 1440px) / 2));
-  height: 100%; width: auto; max-width: none; aspect-ratio: 912 / 730;
+  position: absolute; top: -14%; right: max(0px, calc((100% - 1440px) / 2));
+  height: 128%; width: auto; max-width: none; aspect-ratio: 1672 / 941;
   object-fit: cover; pointer-events: none;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 35%), linear-gradient(0deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
   -webkit-mask-composite: source-in;
@@ -1546,12 +1546,8 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 /* ---------- About the book ---------- */
 .bk-about { background: #fff; padding: 88px 0; }
 .bk-about-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 56px; align-items: center; }
-.bk-about-intro { display: grid; grid-template-columns: 170px 1fr; gap: 36px; align-items: center; padding-right: 48px; border-right: 1px solid var(--line); }
-.bk-about-cover {
-  aspect-ratio: 2 / 3; border-radius: 2px 4px 4px 2px; overflow: hidden;
-  box-shadow: -6px 0 0 #0c0d10, 18px 24px 36px -14px rgba(16, 18, 22, .6);
-  transform: perspective(800px) rotateY(8deg);
-}
+.bk-about-intro { display: grid; grid-template-columns: 210px 1fr; gap: 36px; align-items: center; padding-right: 48px; border-right: 1px solid var(--line); }
+.bk-about-cover { width: 100%; height: auto; }
 .bk-about-copy .eyebrow { margin-bottom: 12px; }
 .bk-about-title { font-size: clamp(26px, 2.5vw, 34px); }
 .bk-about-text { margin-top: 16px; color: var(--muted); font-size: 15px; line-height: 1.7; }
@@ -1697,8 +1693,8 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
   /* Book hero: copy on top, mockup shows through at the bottom */
   .bk-hero { display: block; min-height: 0; padding-bottom: min(78vw, 460px); }
   .bk-hero-bg {
-    top: auto; bottom: 0; right: auto; left: 50%; transform: translateX(-50%);
-    width: min(118vw, 700px); height: auto; opacity: 1;
+    top: auto; bottom: 0; right: auto; left: 50%; transform: translateX(-70%);
+    width: min(180vw, 1000px); height: auto; opacity: 1;
     -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 88%, transparent 100%);
     mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 88%, transparent 100%);
   }
@@ -1729,7 +1725,7 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 
   .bk-about { padding: 64px 0; }
   .bk-about-intro { grid-template-columns: 1fr; gap: 28px; }
-  .bk-about-cover { width: 150px; }
+  .bk-about-cover { width: 180px; }
 
   .bk-benefits { padding: 64px 0 72px; }
   .benefit-grid { grid-template-columns: 1fr; gap: 16px; }

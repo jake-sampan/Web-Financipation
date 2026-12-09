@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sign In | Financipation</title>
-  <meta name="description" content="Sign in to your Financipation account to access financial resources, book consultations, and stay connected.">
+  <meta name="description" content="Sign in to the Financipation client portal to access your documents, consultations, and messages.">
   <meta name="robots" content="noindex">
   <link rel="icon" type="image/webp" href="assets/images/logo.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=20261208am">
-  <link rel="stylesheet" href="css/auth.css?v=20261209d">
+  <link rel="stylesheet" href="css/auth.css?v=20261209p">
 </head>
 <body class="page-auth">
 
@@ -136,41 +136,22 @@
         <div class="auth-card">
           <div class="auth-head">
             <h1 class="auth-title" id="auth-title">Sign in to your account.</h1>
-            <p class="auth-lead">Continue your journey with Financipation.</p>
+            <p class="auth-lead">Access your Financipation client portal.</p>
           </div>
 
-          <form class="auth-form" id="signin-form" novalidate>
-            <div class="auth-field">
-              <label for="si-email">Email address</label>
-              <div class="auth-control">
-                <svg aria-hidden="true"><use href="#i-mail"/></svg>
-                <input id="si-email" name="email" type="email" autocomplete="email" placeholder="Enter your email address" required aria-describedby="si-email-error">
-              </div>
-              <p class="field-error" id="si-email-error"></p>
-            </div>
+          <div class="auth-portal">
+            <ul class="auth-portal-list">
+              <li><span class="auth-portal-icon"><svg aria-hidden="true"><use href="#i-doc"/></svg></span>Your documents, files, and tax records</li>
+              <li><span class="auth-portal-icon"><svg aria-hidden="true"><use href="#i-calendar"/></svg></span>Upcoming consultations and appointments</li>
+              <li><span class="auth-portal-icon"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>Secure messages with our team</li>
+            </ul>
 
-            <div class="auth-field">
-              <label for="si-password">Password</label>
-              <div class="auth-control">
-                <svg aria-hidden="true"><use href="#i-lock"/></svg>
-                <input id="si-password" name="password" type="password" data-password autocomplete="current-password" placeholder="Enter your password" required aria-describedby="si-password-error">
-                <button type="button" class="auth-eye" aria-controls="si-password" aria-pressed="false" aria-label="Show password">
-                  <svg class="i-on" aria-hidden="true"><use href="#i-eye"/></svg>
-                  <svg class="i-off" aria-hidden="true"><use href="#i-eye-off"/></svg>
-                </button>
-              </div>
-              <p class="field-error" id="si-password-error"></p>
-            </div>
+            <a class="btn btn-red btn-block auth-submit" href="https://portal.therealfinancipation.com/">Sign In to Client Portal <svg class="ico"><use href="#i-arrow"/></svg></a>
+            <p class="auth-secure"><svg aria-hidden="true"><use href="#i-lock"/></svg> You&rsquo;ll sign in securely on our client portal.</p>
 
-            <div class="auth-row">
-              <label class="auth-check"><input type="checkbox" name="remember"> Remember me</label>
-              <a class="auth-link" href="contact.html">Forgot password?</a>
-            </div>
-
-            <button type="submit" class="btn btn-red btn-block auth-submit">Sign In <svg class="ico"><use href="#i-arrow"/></svg></button>
-            <div class="form-status" role="status" aria-live="polite"></div>
+            <p class="auth-switch">Need help signing in?<a class="auth-link" href="contact.html">Contact us</a></p>
             <p class="auth-switch">New to Financipation?<a class="auth-link" href="subscribe.html">Subscribe for free</a></p>
-          </form>
+          </div>
         </div>
       </div>
 
@@ -241,6 +222,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261209sub" defer></script>
+  <script src="js/main.js?v=20261209p" defer></script>
 </body>
 </html>

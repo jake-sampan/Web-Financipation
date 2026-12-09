@@ -119,49 +119,6 @@
     });
   }
 
-  // ---------- Password show/hide ----------
-  document.querySelectorAll('.auth-eye').forEach(function (btn) {
-    var field = document.getElementById(btn.getAttribute('aria-controls'));
-    btn.addEventListener('click', function () {
-      var show = field.type === 'password';
-      field.type = show ? 'text' : 'password';
-      btn.setAttribute('aria-pressed', String(show));
-      btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
-    });
-  });
-
-  // ---------- Sign in form ----------
-  var signinForm = document.getElementById('signin-form');
-  if (signinForm) {
-    var siEmail = signinForm.querySelector('#si-email');
-    var siPass = signinForm.querySelector('#si-password');
-    var siStatus = signinForm.querySelector('.form-status');
-    var setSiError = function (input, text) {
-      document.getElementById(input.id + '-error').textContent = text;
-      if (text) input.setAttribute('aria-invalid', 'true');
-      else input.removeAttribute('aria-invalid');
-      return !text;
-    };
-    [siEmail, siPass].forEach(function (input) {
-      input.addEventListener('input', function () {
-        if (input.getAttribute('aria-invalid')) setSiError(input, '');
-      });
-    });
-    signinForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      siStatus.textContent = '';
-      siStatus.className = 'form-status';
-      var emailOk = setSiError(siEmail, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(siEmail.value.trim()) ? '' : 'Please enter a valid email address.');
-      var passOk = setSiError(siPass, siPass.value ? '' : 'Please enter your password.');
-      if (!emailOk) { siEmail.focus(); return; }
-      if (!passOk) { siPass.focus(); return; }
-
-      // TODO: connect to the authentication backend.
-      siStatus.textContent = 'Member sign-in is coming soon. Please contact us if you need help with your account.';
-      siStatus.classList.add('is-error');
-    });
-  }
-
   // ---------- Subscribe page form ----------
   var subForm = document.getElementById('subscribe-form');
   if (subForm) {

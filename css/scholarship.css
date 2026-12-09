@@ -196,7 +196,7 @@
   /* the photo is already dark on the right; this just deepens it a little behind the copy */
   background: linear-gradient(90deg, rgba(7, 8, 11, 0) 40%, rgba(7, 8, 11, .45) 100%);
 }
-.sch-legacy-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; padding-left: 48%; }
+.sch-legacy-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; padding-left: calc(min(100vw, var(--container) + var(--gutter) * 2) * .48); }
 .sch-legacy-kicker { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .8); }
 .sch-legacy-title { margin-top: 10px; font-family: var(--serif); font-weight: 700; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.1; }
 .sch-legacy-text { margin-top: 16px; max-width: 46ch; font-size: 16px; line-height: 1.6; color: rgba(255, 255, 255, .86); }
@@ -208,7 +208,7 @@
   .sch-steps { grid-template-columns: repeat(2, 1fr); gap: 20px; }
   .sch-step + .sch-step::before { display: none; }
   .sch-apply-grid { grid-template-columns: 1fr; }
-  .sch-legacy-inner { padding-left: 40%; }
+  .sch-legacy-inner { padding-left: calc(min(100vw, var(--container) + var(--gutter) * 2) * .40); }
 }
 @media (max-width: 860px) {
   .sch-head { flex-direction: column; align-items: flex-start; }

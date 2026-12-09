@@ -321,6 +321,7 @@ button, input, select, textarea { font: inherit; }
   display: grid; place-items: center; transition: background-color .2s, color .2s;
 }
 .episode-play svg { width: 16px; height: 16px; margin-left: 2px; }
+.episode-read svg { margin-left: 0; }
 .episode:hover .episode-play { background: var(--red); color: #fff; }
 .episode-title { font-weight: 700; font-size: 14.5px; line-height: 1.25; padding-left: 12px; border-left: 1px solid rgba(255, 255, 255, .5); }
 

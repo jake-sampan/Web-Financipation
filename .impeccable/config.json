@@ -356,6 +356,15 @@
         ],
         "createdAt": "2026-12-08T15:50:34.590Z",
         "reason": "Claude: flagged element is the shared .footer-brand block, same false positive already ignored on 404, insights and tax pages; it has no border or background of its own"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "scholarship.html"
+        ],
+        "createdAt": "2026-12-08T16:04:30.543Z",
+        "reason": "Claude: flagged element is the shared .footer-brand block, same false positive already ignored on 404, insights, tax and articles pages; it has no border or background of its own"
       }
     ]
   }

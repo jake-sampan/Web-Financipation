@@ -356,9 +356,7 @@ button, input, select, textarea { font: inherit; }
 .newsletter-panel {
   display: grid; grid-template-columns: auto 1fr minmax(320px, 520px); align-items: center; gap: 28px;
   padding: 26px 32px; border-radius: 8px;
-  background:
-    radial-gradient(120% 140% at 75% 50%, rgba(35, 60, 90, .45), transparent 60%),
-    linear-gradient(90deg, #0d1219, #0f1823);
+  background: #08111b url("../assets/images/newsletter-wave-bg.webp") center / cover no-repeat;
   border: 1px solid rgba(255, 255, 255, .06);
   color: #fff;
 }

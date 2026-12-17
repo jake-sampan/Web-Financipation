@@ -697,7 +697,7 @@ button, input, select, textarea { font: inherit; }
 }
 .founder-photo::before { top: -6px; left: -6px; border-width: 3px 0 0 3px; }
 .founder-photo::after { bottom: -6px; right: -6px; border-width: 0 3px 3px 0; }
-.founder-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; }
+.founder-photo img { width: 100%; height: auto; }
 .founder-card figcaption { margin-top: 20px; }
 .founder-card strong { display: block; font-family: var(--serif); font-size: 19px; color: var(--black); }
 .founder-card span { display: block; margin-top: 2px; font-size: 13.5px; color: var(--muted); }
@@ -2474,7 +2474,7 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 /* ---------- Hero ---------- */
 .fc-hero { min-height: 560px; padding: 80px 0 96px; background: #07090d; }
 .fc-hero .page-hero-media {
-  background: #07090d url("../assets/images/financial-consulting-hero.webp?v=2") right center / cover no-repeat;
+  background: #07090d url("../assets/images/financial-consulting-hero.webp?v=3") right center / cover no-repeat;
 }
 .fc-hero .page-hero-media::before {
   background: linear-gradient(90deg, rgba(7, 9, 13, .55) 0%, rgba(7, 9, 13, .2) 40%, rgba(7, 9, 13, 0) 60%);

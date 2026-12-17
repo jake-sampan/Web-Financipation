@@ -44,6 +44,11 @@
 .sch-title em { display: block; font-style: normal; color: var(--red); }
 .sch-lead { margin-top: 22px; max-width: 46ch; font-size: clamp(16px, 1.35vw, 18px); line-height: 1.55; color: rgba(255, 255, 255, .88); }
 .sch-hero .btn-row { margin-top: 32px; }
+.sch-notice {
+  max-width: 52ch; margin: 0 0 28px; padding: 14px 18px; border-radius: 8px;
+  background: var(--red-dark); color: #fff; font-size: 15px; line-height: 1.5;
+}
+.sch-notice strong { display: block; font-size: 17px; }
 
 /* ---------- Why it matters ---------- */
 .sch-why { padding: 96px 0; background: #fff; }

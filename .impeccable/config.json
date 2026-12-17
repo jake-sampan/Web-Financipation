@@ -103,7 +103,7 @@
         "rule": "kicker-above-heading",
         "value": "*",
         "files": [
-          "book.html"
+          "publication.html"
         ],
         "createdAt": "2026-12-07T23:49:29.007Z",
         "reason": "scheduled task brief and design-refs/book-page-reference.webp specify an eyebrow above every section heading, matching the site's existing eyebrow pattern"
@@ -112,7 +112,7 @@
         "rule": "hero-eyebrow-chip",
         "value": "*",
         "files": [
-          "book.html"
+          "publication.html"
         ],
         "createdAt": "2026-12-07T23:49:29.180Z",
         "reason": "scheduled task brief and mockup specify the BOOK eyebrow above the hero H1"

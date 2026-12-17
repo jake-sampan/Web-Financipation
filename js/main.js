@@ -1,6 +1,35 @@
 (function () {
   'use strict';
 
+  // ---------- Calendly popup ----------
+  document.querySelectorAll('a[href*="calendly.com"]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var url = link.getAttribute('href');
+      var name = link.getAttribute('data-popup-name') || 'FinancipationBooking';
+      var width = 600;
+      var height = 660;
+      var left = (screen.width - width) / 2;
+      var top = (screen.height - height) / 2;
+      var features = [
+        'menubar=no',
+        'toolbar=no',
+        'location=no',
+        'status=no',
+        'scrollbars=yes',
+        'resizable=yes',
+        'width=' + width,
+        'height=' + height,
+        'left=' + left,
+        'top=' + top
+      ].join(',');
+      var win = window.open(url, name, features);
+      if (win && !win.closed && typeof win.focus === 'function') {
+        win.focus();
+      }
+    });
+  });
+
   document.documentElement.classList.add('js');
 
   var mobileQuery = window.matchMedia('(max-width: 1024px)');

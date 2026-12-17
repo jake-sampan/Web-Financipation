@@ -2474,10 +2474,10 @@ a:hover > .play-btn { background: var(--red); border-color: var(--red); scale: 1
 /* ---------- Hero ---------- */
 .fc-hero { min-height: 560px; padding: 80px 0 96px; background: #07090d; }
 .fc-hero .page-hero-media {
-  background: #07090d url("../assets/images/financial-consulting-hero.webp?v=3") right center / cover no-repeat;
+  background: #07090d url("../assets/images/financial-consulting-hero-office.webp") right center / cover no-repeat;
 }
 .fc-hero .page-hero-media::before {
-  background: linear-gradient(90deg, rgba(7, 9, 13, .55) 0%, rgba(7, 9, 13, .2) 40%, rgba(7, 9, 13, 0) 60%);
+  background: linear-gradient(90deg, rgba(7, 9, 13, .88) 0%, rgba(7, 9, 13, .7) 40%, rgba(7, 9, 13, 0) 68%);
 }
 .fc-hero-title { max-width: 15ch; }
 .fc-hero .page-hero-text { max-width: 44ch; }
